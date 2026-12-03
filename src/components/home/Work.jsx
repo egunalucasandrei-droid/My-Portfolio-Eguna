@@ -7,7 +7,7 @@ import PortfolioAtmosphere from './PortfolioAtmosphere';
 const Arrow = () => <svg aria-hidden="true" className="pf-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12 12 4M5 4h7v7" /></svg>;
 
 export function SectionHead({ index, kicker, title, action }) {
-  const animated = ['01', '04', '05'].includes(index);
+  const animated = ['01', '02', '03', '04', '05', '06'].includes(index);
   const text = typeof title === 'string' ? title : title.props.children;
   const display = animated ? <MotionType text={text} /> : null;
   return (

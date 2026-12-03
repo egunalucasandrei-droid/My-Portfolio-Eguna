@@ -96,7 +96,7 @@ export function Gallery({ images, onPreview, onViewAll }) {
     <section id="gallery" className="pf-section pf-section-tight" aria-labelledby="gal-title">
       <div className="pf-container">
         <div className="pf-section-head rv">
-          <div><p className="pf-kicker"><span className="pf-mono">06</span> Gallery</p><h2 id="gal-title">Behind the lens.</h2></div>
+          <div><p className="pf-kicker"><span className="pf-mono">06</span> Gallery</p><h2 id="gal-title" aria-label="Behind the lens."><MotionType text="Behind the lens." /></h2></div>
           <button type="button" className="pf-textbtn" onClick={onViewAll}>All photos <span aria-hidden="true">→</span></button>
         </div>
         <GalleryFilmstrip images={images} onPreview={onPreview} />

@@ -29,6 +29,38 @@ export default function PortraitLanyard() {
       homeX = 0;
       homeY = length;
     };
+    const keepCardInView = (targetX, targetY) => {
+      const anchor = node.parentElement.getBoundingClientRect();
+      const cardWidth = button.offsetWidth;
+      const cardHeight = button.offsetHeight;
+      const radius = Math.max(1, Math.hypot(targetX, targetY));
+      const angle = Math.atan2(-targetX, targetY);
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const corners = [
+        [-cardWidth / 2, radius], [cardWidth / 2, radius],
+        [-cardWidth / 2, radius + cardHeight], [cardWidth / 2, radius + cardHeight],
+      ].map(([localX, localY]) => ({
+        x: anchor.left + cos * localX - sin * localY,
+        y: anchor.top + sin * localX + cos * localY,
+      }));
+      const hero = node.closest('#top')?.getBoundingClientRect();
+      const navBottom = document.querySelector('.pf-nav')?.getBoundingClientRect().bottom ?? 0;
+      const left = Math.max(8, hero?.left ?? 0);
+      const right = Math.min(window.innerWidth - 8, hero?.right ?? window.innerWidth);
+      // Keep the whole card below the fixed navigation while pulling upward.
+      const top = Math.max(8, navBottom + 8, hero?.top ?? 0);
+      const bottom = Math.min(window.innerHeight - 8, hero?.bottom ?? window.innerHeight);
+      const xs = corners.map(point => point.x);
+      const ys = corners.map(point => point.y);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const shiftX = minX < left ? left - minX : maxX > right ? right - maxX : 0;
+      const shiftY = minY < top ? top - minY : maxY > bottom ? bottom - maxY : 0;
+      return [targetX + shiftX, Math.max(1, targetY + shiftY)];
+    };
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -121,11 +153,9 @@ export default function PortraitLanyard() {
         const vertical = Math.sqrt(Math.max(0, distance ** 2 - grip.cardGrabX ** 2));
         const angle = Math.atan2(worldY, worldX) - Math.atan2(vertical, grip.cardGrabX);
         const radius = Math.max(1, vertical - grip.cardGrabY);
-        grip.targetX = -Math.sin(angle) * radius;
-        grip.targetY = Math.cos(angle) * radius;
+        [grip.targetX, grip.targetY] = keepCardInView(-Math.sin(angle) * radius, Math.cos(angle) * radius);
       } else {
-        grip.targetX = grip.x + dx;
-        grip.targetY = Math.max(1, grip.y + dy);
+        [grip.targetX, grip.targetY] = keepCardInView(grip.x + dx, Math.max(1, grip.y + dy));
       }
       grip.moved ||= Math.hypot(dx, dy) > 3;
       start();

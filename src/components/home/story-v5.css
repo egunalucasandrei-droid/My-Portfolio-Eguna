@@ -25,5 +25,19 @@
 #contact { isolation: isolate; background: var(--bg) radial-gradient(ellipse at 85% 100%, color-mix(in srgb, var(--line-strong) calc(var(--finale-light, 0) * 100%), transparent), transparent 65%); }
 html[data-scroll-story='active'] .hero-trail-glint { animation: none !important; }
 
+/* Extend the project/video deck's lift and scale response to home content cards. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #about .pf-track, #experience .pf-panel, #experience .pf-timeline > li, #stack .pf-stack-row {
+    transition: translate 360ms cubic-bezier(.2,.7,.2,1), scale 360ms cubic-bezier(.2,.7,.2,1), box-shadow 360ms ease, border-color 260ms ease, background-color 260ms ease;
+  }
+  #about .pf-track:is(:hover, :focus-within) { translate: 0 -.4rem; scale: 1.025; box-shadow: 0 1rem 2rem #0003, inset 0 1px #ffffff18; }
+  #experience .pf-panel:is(:hover, :focus-within) { translate: 0 -.35rem; scale: 1.015; box-shadow: 0 1rem 2rem #0003; }
+  #experience .pf-timeline > li:is(:hover, :focus-within) { translate: .35rem 0; }
+  #stack .pf-stack-row { border-radius: .45rem; }
+  #stack .pf-stack-row:is(:hover, :focus-within) { translate: 0 -.25rem; scale: 1.012; background-color: var(--card); }
+  #stack .pf-stack-row li { transition: translate 240ms ease, scale 240ms ease, border-color 240ms ease, background-color 240ms ease; }
+  #stack .pf-stack-row li:hover { translate: 0 -.2rem; scale: 1.04; border-color: var(--line-strong); background-color: var(--bg-2); }
+}
+
 .portfolio-chapter { overflow: clip; position: relative; isolation: isolate; background-color: var(--bg); border-top: 1px solid var(--line-strong); }
 .portfolio-chapter > .chapter-atmosphere { z-index: -1; }

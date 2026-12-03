@@ -60,11 +60,11 @@ export default function useScrollChoreography(rootRef) {
         const heading = head.querySelector('h2');
         const letters = heading.querySelectorAll('.motion-letter');
         if (letters.length) {
-          // Reference 3.8–4.5s / 7.5–8.7s: timed glyph sweep on viewport entry.
+          // Scrub the masked-glyph treatment so headings follow scroll both ways.
           gsap.fromTo(letters, { yPercent: 110, rotation: 8, opacity: .25 }, {
-            yPercent: 0, rotation: 0, opacity: 1, duration: .65,
-            stagger: { amount: .3 }, ease: 'power3.out',
-            scrollTrigger: { id: `type-${head.closest('section').id}`, trigger: head, start: 'top 88%', end: 'bottom top', toggleActions: 'play none restart reset' },
+            yPercent: 0, rotation: 0, opacity: 1, duration: 1,
+            stagger: { amount: .22 }, ease: 'none', immediateRender: false,
+            scrollTrigger: { ...scrub(head, 'top 92%', 'top 48%'), id: `type-${head.closest('section').id}` },
           });
         } else gsap.fromTo(heading, { y: 12 * distance }, { y: 0, ease: 'none', immediateRender: false, scrollTrigger: scrub(head) });
         settle(head.querySelector('.pf-kicker'), head);
@@ -72,6 +72,11 @@ export default function useScrollChoreography(rootRef) {
       if (!heroScene) settle(q('#about .pf-prose p'), q('#about .pf-prose')[0]);
       if (!heroScene) q('.pf-track').forEach(card => settle(card, card, { x: 0 }));
       q('.pf-stack-row').forEach(row => {
+        const rowIndex = Array.from(row.parentElement.children).indexOf(row);
+        gsap.fromTo(row, { x: (rowIndex % 2 ? 1 : -1) * 20 * distance, scale: .985 }, {
+          x: 0, scale: 1, ease: 'none', immediateRender: false,
+          scrollTrigger: scrub(row, 'top 94%', 'top 58%'),
+        });
         settle(row.querySelector('h3'), row);
         gsap.fromTo(row.querySelectorAll('li'), { y: 12, opacity: .45, scale: .96 }, { y: 0, opacity: 1, scale: 1, stagger: desktop ? .04 : .015, ease: 'none', immediateRender: false, scrollTrigger: scrub(row, 'top 92%', 'top 55%') });
       });
@@ -83,8 +88,17 @@ export default function useScrollChoreography(rootRef) {
         .to(q('#stack .pf-marquee'), { x: -24 * distance, ease: 'none' }, 0)
         .fromTo(q('#experience')[0], { '--entry-light': 0 }, { '--entry-light': 1, ease: 'none' }, 0);
       entries.forEach(entry => {
-        gsap.fromTo(entry, { opacity: .78 }, { opacity: 1, ease: 'none', scrollTrigger: scrub(entry) });
+        gsap.fromTo(entry, { opacity: .78, x: -18 * distance, scale: .99 }, { opacity: 1, x: 0, scale: 1, ease: 'none', scrollTrigger: scrub(entry) });
+        gsap.fromTo(entry.querySelectorAll('.pf-tl-head h3, .pf-tl-head .pf-mono, .pf-tl-company'),
+          { y: 14 * distance, opacity: .55 },
+          { y: 0, opacity: 1, stagger: .035, ease: 'none', immediateRender: false, scrollTrigger: scrub(entry, 'top 90%', 'top 48%') });
         ScrollTrigger.create({ trigger: entry, start: 'top 78%', end: 'bottom top', toggleClass: 'is-scroll-active' });
+      });
+      q('#experience .pf-panel').forEach((panel, index) => {
+        gsap.fromTo(panel, { x: (index % 2 ? 1 : -1) * 22 * distance, scale: .985 }, {
+          x: 0, scale: 1, ease: 'none', immediateRender: false,
+          scrollTrigger: scrub(panel, 'top 94%', 'top 58%'),
+        });
       });
 
       // Rise to full opacity on entry, hold while readable, then ease out near the top.
@@ -104,7 +118,7 @@ export default function useScrollChoreography(rootRef) {
       });
       if (!heroScene) q('#about .pf-about').forEach(fadeContent);
       q('.showcase').forEach(fadeContent);
-      q('.pf-case-media, .pf-card-media, .pf-lead-media, .pf-reel-media, .gear-preview-item .gear-image').forEach(media => {
+      q('.pf-case-media, .pf-card-media, .pf-lead-media, .pf-reel-media, .gear-preview-item .gear-image, #experience .pf-certs button').forEach(media => {
         const img = media.querySelector('img');
         gsap.fromTo(media, { clipPath: `inset(${desktop ? 12 : 4}% ${desktop ? 6 : 0}% 0%)` }, { clipPath: 'inset(0% 0% 0%)', ease: 'none', immediateRender: false, scrollTrigger: scrub(media, 'top 95%', 'top 40%') });
         if (img) {
@@ -113,6 +127,14 @@ export default function useScrollChoreography(rootRef) {
         }
       });
       q('.pf-film').forEach(fadeContent);
+      const galleryPhotos = q('#gallery .gallery-film-set:first-child > li');
+      const galleryViewport = q('#gallery .pf-film')[0];
+      if (galleryPhotos.length && galleryViewport) {
+        gsap.fromTo(galleryPhotos, { y: 26 * distance, opacity: .45, scale: .94, rotateZ: index => index % 2 ? 1.2 : -1.2 }, {
+          y: 0, opacity: 1, scale: 1, rotateZ: 0, stagger: .045, ease: 'none', immediateRender: false,
+          scrollTrigger: { ...scrub(galleryViewport, 'top 96%', 'top 38%'), id: 'gallery-photo-reveal' },
+        });
+      }
       q('.gear-preview-item').forEach(card => {
         settle(card.querySelector('h3'), card);
       });
