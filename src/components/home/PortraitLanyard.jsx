@@ -72,9 +72,22 @@ export default function PortraitLanyard() {
     const down = e => {
       if (!e.isPrimary || e.button !== 0) return;
 
+      // The ribbon and card are one assembly. Capture on their common wrapper
+      // so a pull that starts on either surface drives the same spring.
+      e.preventDefault();
       if (!frame) measure();
-      grip = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x, y, targetX: x, targetY: y, moved: false };
-      button.setPointerCapture(e.pointerId);
+      grip = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        x,
+        y,
+        targetX: x,
+        targetY: y,
+        moved: false,
+        flipTarget: button.contains(e.target),
+      };
+      node.setPointerCapture(e.pointerId);
     };
     const move = e => {
       if (grip?.id !== e.pointerId) return;
@@ -87,7 +100,7 @@ export default function PortraitLanyard() {
     const end = e => {
       if (grip?.id !== e.pointerId) return;
       if (e.type === 'pointerup') {
-        if (!grip.moved) setBack(value => !value);
+        if (!grip.moved && grip.flipTarget) setBack(value => !value);
         else if (Math.abs(x) < length * .2 && y > length + 15) {
           // A vertical tug unweights the strap; give it a small lateral recoil.
           vx += Math.min(90, (y - length) * .3);
@@ -116,19 +129,21 @@ export default function PortraitLanyard() {
     });
     observer.observe(node.closest('#top'));
     const resize = () => { if (grip || frame) measure(); else reset(); };
-    button.addEventListener('pointerdown', down);
-    button.addEventListener('pointermove', move);
-    button.addEventListener('pointerup', end);
-    button.addEventListener('lostpointercapture', end);
+    node.addEventListener('pointerdown', down);
+    node.addEventListener('pointermove', move);
+    node.addEventListener('pointerup', end);
+    node.addEventListener('pointercancel', end);
+    node.addEventListener('lostpointercapture', end);
     button.addEventListener('click', click);
     window.addEventListener('resize', resize);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
-      button.removeEventListener('pointerdown', down);
-      button.removeEventListener('pointermove', move);
-      button.removeEventListener('pointerup', end);
-      button.removeEventListener('lostpointercapture', end);
+      node.removeEventListener('pointerdown', down);
+      node.removeEventListener('pointermove', move);
+      node.removeEventListener('pointerup', end);
+      node.removeEventListener('pointercancel', end);
+      node.removeEventListener('lostpointercapture', end);
       button.removeEventListener('click', click);
       window.removeEventListener('resize', resize);
     };

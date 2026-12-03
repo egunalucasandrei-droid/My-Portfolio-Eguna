@@ -83,12 +83,12 @@ html.light #top.hero-v3 .hero-trail-glint { opacity: .4; filter: none; }
 }
 html[data-page-hidden='true'] #top.hero-v3 .hero-trail-glint { animation-play-state: paused; }
 
-.portrait-lace-anchor { --card-width: clamp(12rem, 14.4vw, 276px); --strap: clamp(2rem, 5vh, 4rem); position: absolute; top: -.85rem; right: max(6.5rem, 8vw); width: 0; z-index: 5; }
+.portrait-lace-anchor { --card-width: clamp(12rem, 14.4vw, 276px); --strap: clamp(2rem, 5vh, 4rem); position: absolute; top: 4rem; right: max(6.5rem, 8vw); width: 0; z-index: 5; }
 .portrait-lace { width: var(--card-width); margin-left: calc(var(--card-width) / -2); position: relative; padding-top: var(--strap); transform: rotate(0deg); transform-origin: 50% 0; }
-.lace-ribbon { display: flex; flex-direction: column; position: absolute; top: 0; left: 45%; width: 10%; height: calc(var(--strap) + var(--extension, 0px) + .58rem); z-index: 1; pointer-events: none; }
+.lace-ribbon { display: flex; flex-direction: column; position: absolute; top: 0; left: 45%; width: 10%; height: calc(var(--strap) + var(--extension, 0px) + .58rem); z-index: 1; cursor: grab; touch-action: none; user-select: none; }
 .lace-ribbon > span { flex: 1; min-height: 0; margin-bottom: -.25px; transform: rotateY(0deg); border-inline: 1px solid #555; background-color: #272727; background-image: repeating-linear-gradient(50deg, transparent 0 2px,#60606070 2px 3px),repeating-linear-gradient(-50deg,transparent 0 2px,#080808 2px 3px); }
 .portrait-lace[data-flipped] .lace-ribbon > span { transform: rotateY(var(--twist)); }
-.portrait-pass { display: block; position: relative; width: 100%; padding: 0; border: 0; color: #efefef; background: transparent; perspective: 65rem; transform: translateY(var(--extension,0px)); text-align: left; cursor: grab; touch-action: none; user-select: none; }
+.portrait-pass { display: block; position: relative; z-index: 2; width: 100%; padding: 0; border: 0; color: #efefef; background: transparent; perspective: 65rem; transform: translateY(var(--extension,0px)); text-align: left; cursor: grab; touch-action: none; user-select: none; }
 .portrait-pass:active { cursor: grabbing; }
 .pass-rotor { display: grid; position: relative; transform-style: preserve-3d; transform: rotateY(0deg); }
 .portrait-pass[data-back] .pass-rotor { transform: rotateY(180deg); }
@@ -118,7 +118,7 @@ html[data-page-hidden='true'] #top.hero-v3 .hero-trail-glint { animation-play-st
 }
 @media (max-width: 699px) {
   #top.hero-v3 { display: block; padding-top: 0; }
-  .portrait-lace-anchor { --card-width: 10.5rem; --strap: 4rem; position: relative; top: auto; right: auto; margin: 0 7.8rem 1.6rem auto; }
+  .portrait-lace-anchor { --card-width: 10.5rem; --strap: 4rem; position: relative; top: auto; right: auto; margin: 4rem 7.8rem 1.6rem auto; }
   .pass-front,.pass-back { padding: 1.05rem .65rem .55rem; }
   .portrait-pass [aria-hidden="true"]:is(.pass-front,.pass-back) { position: absolute; inset: 0; overflow: hidden; }
   .pass-front { gap: .25rem; }
