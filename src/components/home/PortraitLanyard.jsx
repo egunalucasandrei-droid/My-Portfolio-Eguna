@@ -76,6 +76,23 @@ export default function PortraitLanyard() {
       // so a pull that starts on either surface drives the same spring.
       e.preventDefault();
       if (!frame) measure();
+      const flipTarget = button.contains(e.target);
+      let cardGrabX = 0;
+      let cardGrabY = 0;
+      if (flipTarget) {
+        // Remember the exact point pressed on the card in assembly-local
+        // coordinates. The spring moves the tether joint, so treating the
+        // pointer as the joint itself makes a card grabbed at its center slide
+        // away as the card rotates around the lanyard attachment.
+        const origin = node.parentElement.getBoundingClientRect();
+        const angle = Math.atan2(-x, y);
+        const dx = e.clientX - origin.x;
+        const dy = e.clientY - origin.y;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        cardGrabX = cos * dx + sin * dy;
+        cardGrabY = -sin * dx + cos * dy - Math.hypot(x, y);
+      }
       grip = {
         id: e.pointerId,
         startX: e.clientX,
@@ -85,15 +102,31 @@ export default function PortraitLanyard() {
         targetX: x,
         targetY: y,
         moved: false,
-        flipTarget: button.contains(e.target),
+        flipTarget,
+        cardGrabX,
+        cardGrabY,
       };
       node.setPointerCapture(e.pointerId);
     };
     const move = e => {
       if (grip?.id !== e.pointerId) return;
       const dx = e.clientX - grip.startX, dy = e.clientY - grip.startY;
-      grip.targetX = grip.x + dx;
-      grip.targetY = Math.max(1, grip.y + dy);
+      if (grip.flipTarget) {
+        // Solve the card's hinge angle and strap length from the grabbed card
+        // point and the pointer position, keeping that point under the cursor.
+        const origin = node.parentElement.getBoundingClientRect();
+        const worldX = e.clientX - origin.x;
+        const worldY = e.clientY - origin.y;
+        const distance = Math.hypot(worldX, worldY);
+        const vertical = Math.sqrt(Math.max(0, distance ** 2 - grip.cardGrabX ** 2));
+        const angle = Math.atan2(worldY, worldX) - Math.atan2(vertical, grip.cardGrabX);
+        const radius = Math.max(1, vertical - grip.cardGrabY);
+        grip.targetX = -Math.sin(angle) * radius;
+        grip.targetY = Math.cos(angle) * radius;
+      } else {
+        grip.targetX = grip.x + dx;
+        grip.targetY = Math.max(1, grip.y + dy);
+      }
       grip.moved ||= Math.hypot(dx, dy) > 3;
       start();
     };
