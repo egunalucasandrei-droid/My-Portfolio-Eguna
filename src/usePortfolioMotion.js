@@ -2,6 +2,10 @@ import { useLayoutEffect } from 'react';
 
 export default function usePortfolioMotion(view, filter) {
   useLayoutEffect(() => {
+    // The cinematic homepage owns its reveal lifecycle; supporting views use this hook.
+    if (view === 'home') return;
+    // The home page runs its own lightweight reveal system (components/home/hooks.js).
+    if (view === 'home') return;
     const main = document.querySelector('main');
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!main || !Element.prototype.animate || !window.IntersectionObserver) return;

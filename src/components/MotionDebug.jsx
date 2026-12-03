@@ -4,7 +4,7 @@ export default function MotionDebug() {
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [outlines, setOutlines] = useState(false);
   const [cards, setCards] = useState(false);
-  const [preview, setPreview] = useState(false);
+  const [preview, setPreview] = useState(() => document.documentElement.dataset.motionPreview === 'enabled');
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReduced(query.matches);
@@ -23,6 +23,11 @@ export default function MotionDebug() {
     setPreview(enabled);
     if (enabled) document.documentElement.dataset.motionPreview = 'enabled';
     else delete document.documentElement.dataset.motionPreview;
+    try { localStorage.setItem('portfolio-motion-preview', enabled ? '1' : '0'); } catch { /* URL fallback. */ }
+    const url = new URL(location.href);
+    if (enabled) url.searchParams.set('motionPreview', '1');
+    else url.searchParams.delete('motionPreview');
+    history.replaceState(history.state, '', url);
     replay('hero');
   };
   return <aside aria-label="Motion debug controls" className="motion-debug-panel">
@@ -33,9 +38,10 @@ export default function MotionDebug() {
       <button aria-pressed={preview} onClick={togglePreview}>{preview ? 'Use browser motion preference' : 'Enable motion for this local preview'}</button>
       <button onClick={() => replay('hero')}>Replay hero</button>
       <button onClick={() => replay('sections')}>Replay sections</button>
+      <button onClick={() => window.dispatchEvent(new CustomEvent('portfolio:diagnose-motion'))}>Log ScrollTrigger diagnostics</button>
       <button aria-pressed={outlines} onClick={() => setOutlines(value => !value)}>Outline animated elements</button>
       <button aria-pressed={cards} onClick={() => setCards(value => !value)}>Preview card hover</button>
-      <p>Replay sections, then scroll. The local preview option temporarily overrides reduced motion for testing. It resets on reload and is absent from production.</p>
+      <p>Replay sections, then scroll. The local preview setting is remembered in this browser.</p>
     </details>
   </aside>;
 }

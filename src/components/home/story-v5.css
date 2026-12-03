@@ -1,0 +1,29 @@
+/* Scene enhancements activate only after JS installs the matching timeline. */
+.hero-about-scene { position: relative; }
+.motion-word { display: inline-block; white-space: nowrap; }
+.motion-letter-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-block: .12em; margin-block: -.12em; }
+.motion-letter { display: inline-block; transform-origin: 50% 100%; }
+/* One coordinated GSAP entrance replaces the independent CSS entrance timers. */
+.pf-main #top .hero-in { animation: none; }
+.hero-about-scene.is-hero-story { height: 100svh; overflow: clip; isolation: isolate; }
+.is-hero-story #top.hero-v3 { height: 100%; padding-block: 100px 24px; display: flex; align-items: center; isolation: isolate; z-index: 0; }
+.pf-hero-grid:has(:focus-visible), [data-scroll-fade]:has(:focus-visible) { opacity: 1 !important; }
+.is-hero-story #top.hero-v3 .pf-name { font-size: clamp(4rem, 6.6vw, 5.7rem); margin-bottom: 1.1rem; }
+.is-hero-story #top.hero-v3 .pf-eyebrow { margin-bottom: 1.1rem; }
+.is-hero-story #top.hero-v3 .pf-cta { margin-top: 1.3rem; }
+.is-hero-story #top.hero-v3 .pf-stats { margin-top: 1.2rem; padding-top: 1rem; }
+.is-hero-story #top.hero-v3 .pf-scroll-cue { margin-top: .5rem; }
+.is-hero-story #top.hero-v3 .pf-portrait { width: min(90%, 420px); }
+.is-hero-story #about { position: absolute; inset: 0; padding-block: 100px 24px; background: var(--bg); z-index: 4; border-top: 1px solid var(--line-strong); }
+.is-hero-story #about .pf-section-head { margin-bottom: 2rem; }
+.is-hero-story #about .pf-prose { font-size: .95rem; line-height: 1.75; }
+.is-hero-story #about .pf-section-head h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
+.is-hero-story #about .pf-track { padding: 1.25rem; }
+@media (prefers-reduced-motion: reduce) { .hero-about-scene { height: auto; overflow: visible; } }
+.is-story-focus .pf-tl-head h3 { color: var(--accent-text); }
+#experience { background: radial-gradient(ellipse at 0 20%, color-mix(in srgb, var(--line) calc(var(--entry-light, 0) * 100%), transparent), transparent 60%); }
+#contact { isolation: isolate; background: var(--bg) radial-gradient(ellipse at 85% 100%, color-mix(in srgb, var(--line-strong) calc(var(--finale-light, 0) * 100%), transparent), transparent 65%); }
+html[data-scroll-story='active'] .hero-trail-glint { animation: none !important; }
+
+.portfolio-chapter { overflow: clip; position: relative; isolation: isolate; background-color: var(--bg); border-top: 1px solid var(--line-strong); }
+.portfolio-chapter > .chapter-atmosphere { z-index: -1; }

@@ -1,3 +1,5 @@
+import { thumbnailFor } from '../media';
+
 const services = [
   {
     title: 'Full-Stack Web Development',
@@ -59,19 +61,19 @@ const iconPaths = {
 };
 
 function CapabilityIcon({ name }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0 opacity-80"><path d={iconPaths[name]} /></svg>;
+  return <span className="professional-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={iconPaths[name]} /></svg></span>;
 }
 
-function SectionCard({ id, title, theme, children }) {
+function SectionCard({ id, title, className, children }) {
   return (
-    <section aria-labelledby={id} className={`min-w-0 rounded-xl border p-5 md:p-6 ${theme === 'dark' ? 'border-zinc-800 bg-zinc-950' : 'border-zinc-200 bg-white'}`}>
-      <h2 id={id} className="mb-4 text-base font-bold tracking-tight">{title}</h2>
+    <section aria-labelledby={id} className={`professional-panel ${className}`}>
+      <h2 id={id}>{title}</h2>
       {children}
     </section>
   );
 }
 
-export default function ProfessionalSections({ theme, experience, noltaProject }) {
+export default function ProfessionalSections({ experience, noltaProject }) {
   // Reuse employment details so featured dates stay consistent with the timeline.
   const workEntries = featuredWork.flatMap(work => {
     const role = experience.find(entry => entry.company === work.company);
@@ -80,32 +82,33 @@ export default function ProfessionalSections({ theme, experience, noltaProject }
 
   return (
     <>
-      <SectionCard id="what-i-do-heading" title="What I Do" theme={theme}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <SectionCard id="what-i-do-heading" title="What I Do" className="professional-services">
+        <div className="professional-service-grid">
           {services.map(service => (
-            <article key={service.title} className={`min-w-0 rounded-lg border p-3 transition-colors last:sm:col-span-2 ${theme === 'dark' ? 'border-zinc-800 hover:border-zinc-600' : 'border-zinc-200 hover:border-zinc-400'}`}>
+            <article key={service.title} className="professional-service-item">
               <CapabilityIcon name={service.icon} />
-              <h3 className="mt-2 text-[0.8rem] font-semibold leading-snug tracking-tight">{service.title}</h3>
-              <p className="mt-1.5 text-[0.7rem] leading-relaxed opacity-85">{service.description}</p>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
             </article>
           ))}
         </div>
       </SectionCard>
 
-      <SectionCard id="featured-work-heading" title="Featured Work" theme={theme}>
-        <div className={`divide-y ${theme === 'dark' ? 'divide-zinc-800' : 'divide-zinc-200'}`}>
+      <SectionCard id="featured-work-heading" title="Featured Work" className="professional-work">
+        <div className="professional-work-list">
           {workEntries.map(work => (
-            <article key={work.company} className="featured-work-item flex min-w-0 items-start gap-3 py-4 first:pt-0 last:pb-0">
-              <div className="pt-0.5"><CapabilityIcon name={work.icon} /></div>
+            <article key={work.company} className="featured-work-item">
+              <CapabilityIcon name={work.icon} />
               <div className="min-w-0">
-                <h3 className="text-[0.8rem] font-semibold leading-snug tracking-tight">{work.project?.link ? <a href={work.project.link} target="_blank" rel="noopener noreferrer" aria-label={`Live Website: ${work.company} (opens in a new tab)`} className="underline-offset-4 hover:underline">{work.company}</a> : work.company}</h3>
-                <p className="mt-1 text-[0.7rem] font-medium">{work.title}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="text-[0.6rem] font-mono">{work.period}</span>
-                  {work.project?.status && <span className={`rounded border px-1.5 py-0.5 text-[0.6rem] font-medium ${theme === 'dark' ? 'border-zinc-700' : 'border-zinc-300'}`}>{work.project.status}</span>}
+                <h3>{work.project?.link ? <a href={work.project.link} target="_blank" rel="noopener noreferrer" aria-label={`Live Website: ${work.company} (opens in a new tab)`} className="underline-offset-4 hover:underline">{work.company}</a> : work.company}</h3>
+                <p className="professional-role">{work.title}</p>
+                <div className="professional-meta">
+                  <span className="pf-mono">{work.period}</span>
+                  {work.project?.status && <span className="professional-status">{work.project.status}</span>}
                 </div>
-                <p className="mt-2 text-[0.65rem] leading-relaxed opacity-75">{work.location}</p>
-                <p className="mt-2 text-[0.7rem] leading-relaxed">{work.description}</p>
+                <p className="professional-location">{work.location}</p>
+                <p>{work.description}</p>
+                {work.project?.img && <img className="professional-work-preview" src={thumbnailFor(work.project.img)} alt={work.project.imageAlt} width="640" height="360" loading="lazy" decoding="async" />}
               </div>
             </article>
           ))}
