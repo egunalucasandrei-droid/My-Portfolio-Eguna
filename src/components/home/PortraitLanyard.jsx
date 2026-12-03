@@ -17,7 +17,7 @@ export default function PortraitLanyard() {
     const button = pass.current;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const allowSwing = () => !reduced.matches ||
-      (import.meta.env.DEV && document.documentElement.dataset.motionPreview === 'enabled');
+      (document.documentElement.dataset.motionPreview === 'enabled');
     let grip = null;
 
     let frame = 0;

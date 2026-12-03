@@ -23,7 +23,7 @@ export default function GalleryFilmstrip({ images, onPreview }) {
     let period = 0;
 
     const sync = () => {
-      const preview = import.meta.env.DEV && document.documentElement.dataset.motionPreview === 'enabled';
+      const preview = document.documentElement.dataset.motionPreview === 'enabled';
       const width = firstSet.getBoundingClientRect().width;
       const enabled = width > 0 && (!reduced.matches || preview);
       setCanAnimate(enabled);

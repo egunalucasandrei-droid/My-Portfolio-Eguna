@@ -28,7 +28,7 @@ export default function useScrollChoreography(rootRef) {
     window.addEventListener('pagehide', rememberScene);
     window.addEventListener('beforeunload', rememberScene);
     const initialize = () => media.add({ all: 'all', motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 1024px) and (min-height: 700px)', heroDesktop: '(min-width: 1024px)' }, ({ conditions }) => {
-      const preview = import.meta.env.DEV && document.documentElement.dataset.motionPreview === 'enabled';
+      const preview = document.documentElement.dataset.motionPreview === 'enabled';
       if (!conditions.motion && !preview) return;
       const { desktop } = conditions;
       const q = gsap.utils.selector(root);

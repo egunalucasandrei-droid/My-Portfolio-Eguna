@@ -11,7 +11,7 @@ export default function usePortfolioMotion(view, filter) {
     if (!main || !Element.prototype.animate || !window.IntersectionObserver) return;
     const running = new Set();
     let disposed = false;
-    const reduced = () => preference.matches && !(import.meta.env.DEV && document.documentElement.dataset.motionPreview === 'enabled');
+    const reduced = () => preference.matches && !(document.documentElement.dataset.motionPreview === 'enabled');
     const animate = (element, frames, delay = 0, duration = 700) => {
       if (disposed || reduced() || !element) return;
       const animation = element.animate(frames, {
