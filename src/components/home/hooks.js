@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from 'react';
 
-const reducedQuery = '(prefers-reduced-motion: reduce)';
+import { fullMotion, subscribeMotion } from '../../motionPreference';
 
 /** Highlights the nav link of the section nearest the middle of the viewport. */
 export function useScrollSpy(ids) {
@@ -50,7 +50,6 @@ export function usePointerEffects(rootRef) {
   useEffect(() => {
     const root = rootRef.current;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = window.matchMedia(reducedQuery);
     if (!root || !fine.matches) return;
     let frame = 0;
     let last = null;
@@ -63,7 +62,7 @@ export function usePointerEffects(rootRef) {
       const py = y - rect.top;
       target.style.setProperty('--mx', `${px}px`);
       target.style.setProperty('--my', `${py}px`);
-      if (target.hasAttribute('data-tilt') && !reduced.matches) {
+      if (target.hasAttribute('data-tilt') && fullMotion()) {
         const rx = ((py / rect.height) - 0.5) * -5;
         const ry = ((px / rect.width) - 0.5) * 5;
         target.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
@@ -80,9 +79,14 @@ export function usePointerEffects(rootRef) {
       const target = event.target.closest?.('[data-tilt]');
       if (target && !target.contains(event.relatedTarget)) { target.style.setProperty('--rx', '0deg'); target.style.setProperty('--ry', '0deg'); }
     };
+    const clearTilt = () => root.querySelectorAll('[data-tilt]').forEach(target => {
+      target.style.removeProperty('--rx');
+      target.style.removeProperty('--ry');
+    });
+    const unsubscribe = subscribeMotion(() => { if (!fullMotion()) clearTilt(); });
     root.addEventListener('pointermove', move, { passive: true });
     root.addEventListener('pointerout', leave);
-    return () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerout', leave); if (frame) cancelAnimationFrame(frame); };
+    return () => { unsubscribe(); clearTilt(); root.removeEventListener('pointermove', move); root.removeEventListener('pointerout', leave); if (frame) cancelAnimationFrame(frame); };
   }, [rootRef]);
 }
 

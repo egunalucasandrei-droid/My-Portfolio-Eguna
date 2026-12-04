@@ -27,7 +27,6 @@ export default function Hero({ profile, onSection, resumeHref, email }) {
   return (
     <section id="top" className="pf-hero hero-v3" aria-labelledby="hero-title">
       <PortfolioAtmosphere className="pf-ambient hero-atmosphere" glints />
-      <PortraitLanyard />
       <div className="pf-container pf-hero-grid">
         <div className="pf-hero-copy">
           <p className="pf-eyebrow hero-in" style={{ '--d': '0ms' }}>
@@ -68,7 +67,7 @@ export default function Hero({ profile, onSection, resumeHref, email }) {
         <figure className="pf-portrait hero-in" style={{ '--d': '380ms' }} data-tilt>
           <span className="hero-glass-panel panel-back" aria-hidden="true" /><span className="hero-glass-panel panel-front" aria-hidden="true" />
           <div className="pf-portrait-frame">
-            <img src={src} srcSet={`${src} 384w, ${profile} 1365w`} sizes="(min-width: 1100px) 490px, (min-width: 700px) 390px, 340px" alt="Lucas Andrei Eguna" width="1365" height="1365" fetchPriority="high" decoding="async" onError={event => { event.currentTarget.onerror = null; event.currentTarget.removeAttribute('srcset'); event.currentTarget.src = profile; }} />
+            <img src={src} alt="Lucas Andrei Eguna" width="1365" height="1365" fetchPriority="high" decoding="async" onError={event => { event.currentTarget.onerror = null; event.currentTarget.removeAttribute('srcset'); event.currentTarget.src = profile; }} />
           </div>
           <div className="hero-creative-badges" aria-label="Creative disciplines">
             {[['developer', 'Developer'], ['editor', 'Video Editor'], ['builder', 'Creative Builder']].map(([kind, label], index) => <span key={kind} className={`hero-badge badge-${kind} hero-in`} style={{ '--d': `${780 + index * 80}ms` }}><span className="badge-icon"><CreativeIcon kind={kind} /></span>{label}</span>)}
@@ -76,6 +75,7 @@ export default function Hero({ profile, onSection, resumeHref, email }) {
           <figcaption className="pf-mono"><span className="rec" aria-hidden="true" /> DEV / EDIT — 2 disciplines, 1 portfolio</figcaption>
         </figure>
       </div>
+      <PortraitLanyard />
     </section>
   );
 }

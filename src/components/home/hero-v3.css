@@ -77,10 +77,7 @@ html.light #top.hero-v3 .hero-trail-glint { opacity: .4; filter: none; }
   #top.hero-v3 .badge-editor { right: -18px; top: 9%; }
   #top.hero-v3 .badge-builder { right: -18px; bottom: 11%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #top.hero-v3 .hero-trail-glint, #top.hero-v3 .hero-atmosphere { animation: none; }
-  #top.hero-v3 .hero-in { opacity: 1; translate: none; clip-path: none; }
-}
+
 html[data-page-hidden='true'] #top.hero-v3 .hero-trail-glint { animation-play-state: paused; }
 
 .portrait-lace-anchor { --lace-rise: 6rem; --card-width: clamp(12rem, 14.4vw, 276px); --strap: calc(clamp(6rem, 7vh, 8rem) + var(--lace-rise)); position: absolute; top: calc(0rem - var(--lace-rise)); right: max(6.5rem, 8vw); width: 0; z-index: 5; }
@@ -117,19 +114,29 @@ html[data-page-hidden='true'] #top.hero-v3 .hero-trail-glint { animation-play-st
   .pass-front strong { max-width: none; font-size: .95rem; }
 }
 @media (max-width: 699px) {
-  #top.hero-v3 { display: block; padding-top: 0; }
-  .portrait-lace-anchor { --lace-rise: 5rem; --card-width: 10.5rem; --strap: 11rem; position: relative; top: auto; right: auto; z-index: 5; margin: -5.5rem 7.8rem 1.6rem auto; }
   .pass-front,.pass-back { padding: 1.05rem .65rem .55rem; }
   .portrait-pass [aria-hidden="true"]:is(.pass-front,.pass-back) { position: absolute; inset: 0; overflow: hidden; }
   .pass-front { height: 100%; gap: .25rem; align-content: space-between; }
   .pass-front strong { max-width: none; font-size: 1rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .pass-rotor, .lace-ribbon > span { transition: transform .55s cubic-bezier(.4,0,.2,1); }
+@media   {
+  :where(html[data-motion="full"]) .pass-rotor, :where(html[data-motion="full"]) .lace-ribbon > span { transition: transform .55s cubic-bezier(.4,0,.2,1); }
+
 }
-html[data-motion-preview='enabled'] :is(.pass-rotor,.lace-ribbon > span) { transition: transform .55s cubic-bezier(.4,0,.2,1) !important; }
 
 @media (min-width: 700px) {
   .pass-rotor { aspect-ratio: 276 / 388; }
   .pass-front { height: 100%; align-content: space-between; }
+}
+
+@media (max-width: 1023px) {
+  #top.hero-v3 { display: block; padding-inline-end: 0; }
+  .portrait-lace-anchor {
+    --card-width: 10.5rem;
+    --strap: 3.5rem;
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 1rem auto 0;
+  }
 }

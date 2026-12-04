@@ -49,7 +49,6 @@
   to { opacity: 1; translate: 0 0; }
 }
 html[data-scroll-story='active'] .showcase-slide[data-current] > .showcase-card { animation: showcase-arrive 420ms var(--ease) both; }
-html[data-motion-preview='enabled'][data-scroll-story='active'] .showcase-slide[data-current] > .showcase-card { animation: showcase-arrive 420ms var(--ease) both !important; }
 
 @media (max-width: 760px) {
   .showcase .showcase-card { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .8rem; }
@@ -60,7 +59,7 @@ html[data-motion-preview='enabled'][data-scroll-story='active'] .showcase-slide[
 :is(#work, #reel) .pf-links-row a:first-child::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
 :is(#work, #reel) .pf-links-row a + a { position: relative; z-index: 2; }
 .deck-stage { display: grid; place-items: center; isolation: isolate; padding: 1.5rem 0 3.75rem; }
-.deck-slot { grid-area: 1 / 1; width: min(40%, 23rem); position: relative; --angle: 0deg; --shift: 0%; --drop: 0rem; --size: 1; transform: translate(var(--shift), var(--drop)) rotate(var(--angle)) scale(var(--size)); }
+.deck-slot { grid-area: 1 / 1; width: min(40%, 23rem); position: relative; --angle: 0deg; --shift: 0%; --drop: 0rem; --size: 1; transform: translate(calc(var(--shift) * var(--deck-spread, 1)), var(--drop)) rotate(calc(var(--angle) * var(--deck-spread, 1))) scale(var(--size)); }
 .deck-slot[data-side="center"] { z-index: 2; }
 .deck-slot[data-side="left"] { --angle: -15deg; --shift: -55%; --drop: 2rem; --size: .86; }
 .deck-slot[data-side="right"] { --angle: 15deg; --shift: 55%; --drop: 2rem; --size: .86; }

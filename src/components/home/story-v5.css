@@ -19,25 +19,93 @@
 .is-hero-story #about .pf-prose { font-size: .95rem; line-height: 1.75; }
 .is-hero-story #about .pf-section-head h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); }
 .is-hero-story #about .pf-track { padding: 1.25rem; }
-@media (prefers-reduced-motion: reduce) { .hero-about-scene { height: auto; overflow: visible; } }
+
 .is-story-focus .pf-tl-head h3 { color: var(--accent-text); }
 #experience { background: radial-gradient(ellipse at 0 20%, color-mix(in srgb, var(--line) calc(var(--entry-light, 0) * 100%), transparent), transparent 60%); }
 #contact { isolation: isolate; background: var(--bg) radial-gradient(ellipse at 85% 100%, color-mix(in srgb, var(--line-strong) calc(var(--finale-light, 0) * 100%), transparent), transparent 65%); }
 html[data-scroll-story='active'] .hero-trail-glint { animation: none !important; }
 
 /* Extend the project/video deck's lift and scale response to home content cards. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #about .pf-track, #experience .pf-panel, #experience .pf-timeline > li, #stack .pf-stack-row {
+@media (hover: hover) and (pointer: fine)  {
+  :where(html[data-motion="full"]) #about .pf-track, :where(html[data-motion="full"]) #experience .pf-panel, :where(html[data-motion="full"]) #experience .pf-timeline > li, :where(html[data-motion="full"]) #stack .pf-stack-row {
     transition: translate 360ms cubic-bezier(.2,.7,.2,1), scale 360ms cubic-bezier(.2,.7,.2,1), box-shadow 360ms ease, border-color 260ms ease, background-color 260ms ease;
   }
-  #about .pf-track:is(:hover, :focus-within) { translate: 0 -.4rem; scale: 1.025; box-shadow: 0 1rem 2rem #0003, inset 0 1px #ffffff18; }
-  #experience .pf-panel:is(:hover, :focus-within) { translate: 0 -.35rem; scale: 1.015; box-shadow: 0 1rem 2rem #0003; }
-  #experience .pf-timeline > li:is(:hover, :focus-within) { translate: .35rem 0; }
-  #stack .pf-stack-row { border-radius: .45rem; }
-  #stack .pf-stack-row:is(:hover, :focus-within) { translate: 0 -.25rem; scale: 1.012; background-color: var(--card); }
-  #stack .pf-stack-row li { transition: translate 240ms ease, scale 240ms ease, border-color 240ms ease, background-color 240ms ease; }
-  #stack .pf-stack-row li:hover { translate: 0 -.2rem; scale: 1.04; border-color: var(--line-strong); background-color: var(--bg-2); }
+  :where(html[data-motion="full"]) #about .pf-track:is(:hover, :focus-within) { translate: 0 -.4rem; scale: 1.025; box-shadow: 0 1rem 2rem #0003, inset 0 1px #ffffff18; }
+  :where(html[data-motion="full"]) #experience .pf-panel:is(:hover, :focus-within) { translate: 0 -.35rem; scale: 1.015; box-shadow: 0 1rem 2rem #0003; }
+  :where(html[data-motion="full"]) #experience .pf-timeline > li:is(:hover, :focus-within) { translate: .35rem 0; }
+  :where(html[data-motion="full"]) #stack .pf-stack-row { border-radius: .45rem; }
+  :where(html[data-motion="full"]) #stack .pf-stack-row:is(:hover, :focus-within) { translate: 0 -.25rem; scale: 1.012; background-color: var(--card); }
+  :where(html[data-motion="full"]) #stack .pf-stack-row li { transition: translate 240ms ease, scale 240ms ease, border-color 240ms ease, background-color 240ms ease; }
+  :where(html[data-motion="full"]) #stack .pf-stack-row li:hover { translate: 0 -.2rem; scale: 1.04; border-color: var(--line-strong); background-color: var(--bg-2); }
+
 }
 
 .portfolio-chapter { overflow: clip; position: relative; isolation: isolate; background-color: var(--bg); border-top: 1px solid var(--line-strong); }
 .portfolio-chapter > .chapter-atmosphere { z-index: -1; }
+
+/* Desktop composition measured against the reference at normal browser zoom. */
+@media (min-width: 1200px) {
+  .pf-nav { pointer-events: none; }
+  .pf-nav-inner {
+    pointer-events: auto;
+    max-width: 990px;
+    height: 52px;
+    padding-inline: 27px;
+    gap: 12px;
+  }
+  .pf-brand { gap: 8px; }
+  .pf-brand-mark { width: 27px; height: 27px; font-size: 10px; }
+  .pf-brand-name { font-size: 13px; }
+  .pf-links { gap: 3px; }
+  .pf-link { min-height: 33px; padding-inline: 9px; font-size: 11px; }
+  .pf-link[aria-current='true']::after { inset-inline: 9px; bottom: 4px; }
+  .pf-nav-actions .pf-motion-toggle { min-height: 36px; min-width: 106px; font-size: 10px; }
+  .pf-nav-actions .pf-icon-btn { width: 38px; height: 38px; }
+
+  .hero-about-scene #top.hero-v3 {
+    min-height: 100svh;
+    padding: clamp(76px, 11vh, 110px) 0 26px;
+  }
+  .hero-about-scene #top.hero-v3 .pf-hero-grid {
+    max-width: clamp(760px, 58vw, 990px);
+    padding-inline: 27px;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(36px, 4.15vw, 80px);
+  }
+  .hero-about-scene #top.hero-v3 .pf-name {
+    font-size: clamp(60px, 7.55vh, 72px);
+    margin-bottom: clamp(18px, 3.5vh, 34px);
+  }
+  .hero-about-scene #top.hero-v3 .pf-eyebrow { margin-bottom: 12px; font-size: 10px; }
+  .hero-about-scene #top.hero-v3 .pf-role { font-size: 18px; }
+  .hero-about-scene #top.hero-v3 .pf-lede { font-size: 14px; margin-top: 13px; }
+  .hero-about-scene #top.hero-v3 .pf-cta { margin-top: 16px; gap: 8px; }
+  .hero-about-scene #top.hero-v3 .pf-btn { min-height: 35px; padding-inline: 13px; font-size: 11px; }
+  .hero-about-scene #top.hero-v3 .pf-stats { margin-top: 15px; padding-top: 12px; gap: 14px; }
+  .hero-about-scene #top.hero-v3 .pf-stats dd { font-size: 24px; }
+  .hero-about-scene #top.hero-v3 .pf-stats dt { font-size: 10px; }
+  .hero-about-scene #top.hero-v3 .pf-scroll-cue { margin-top: 5px; min-height: 34px; font-size: 10px; }
+  .hero-about-scene #top.hero-v3 .pf-portrait {
+    width: min(90%, clamp(245px, 32.5vh, 310px));
+    margin: 0;
+  }
+  .hero-about-scene #top.hero-v3 .pf-portrait-frame { border-radius: 21px; }
+  .hero-about-scene #top.hero-v3 .pf-portrait figcaption { font-size: 8px; margin-top: 18px; }
+  .hero-about-scene #top.hero-v3 .hero-badge { min-height: 36px; padding: 5px 11px 5px 7px; gap: 6px; font-size: 10px; border-radius: 12px; }
+  .hero-about-scene #top.hero-v3 .badge-icon { width: 23px; height: 23px; }
+  .hero-about-scene #top.hero-v3 .badge-icon svg { width: 14px; height: 14px; }
+
+  .hero-about-scene .portrait-lace-anchor {
+    --card-width: clamp(163px, 10.8vw, 207px);
+    --strap: 156px;
+    top: -96px;
+    right: calc(clamp(16px, 2.75vw, 53px) + var(--card-width) / 2);
+  }
+  .hero-about-scene .pass-front, .hero-about-scene .pass-back { padding-block: 22px 10px; gap: 5px; }
+  .hero-about-scene .pass-mark b { font-size: clamp(42px, 3vw, 57px); }
+  .hero-about-scene .pass-front strong { max-width: 12ch; font-size: clamp(15px, 1vw, 18px); }
+  .hero-about-scene .pass-caption, .hero-about-scene .pass-roles { font-size: 8px; }
+  .hero-about-scene .pass-status { font-size: 11px; }
+  .hero-about-scene .pass-foot { font-size: 7px; }
+  .hero-about-scene .pass-back { font-size: 10px; }
+}

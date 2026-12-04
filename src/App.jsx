@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { fullMotion } from './motionPreference';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import ProjectCard from './components/ProjectCard';
 import TechCategory from './components/TechCategory';
 import VideoPortfolio from './components/VideoPortfolio';
@@ -588,7 +589,7 @@ export default function App() {
   const [activeProjectFilter, setActiveProjectFilter] = useState('all');
   usePortfolioMotion(activeView, activeProjectFilter);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
       localStorage.setItem('theme', theme);
     } catch { /* Theme switching still works when storage is unavailable. */ }
@@ -654,13 +655,13 @@ export default function App() {
     if (activeView !== 'home' || !pendingSection.current) return;
     const id = pendingSection.current;
     pendingSection.current = null;
-    scrollToPortfolioSection(id, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    scrollToPortfolioSection(id, fullMotion() ? 'smooth' : 'instant');
   }, [activeView]);
 
   const goSection = (id) => {
     window.history.pushState(null, '', `#${id}`);
     if (activeView !== 'home') { pendingSection.current = id; setActiveView('home'); return; }
-    scrollToPortfolioSection(id, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    scrollToPortfolioSection(id, fullMotion() ? 'smooth' : 'instant');
   };
   const goHome = () => {
     window.history.pushState(null, '', '#top');

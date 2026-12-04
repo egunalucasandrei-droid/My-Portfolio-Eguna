@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { fullMotion, subscribeMotion } from '../../motionPreference';
+import { useEffect, useRef, useState } from 'react';
 
 import { professionalStatus, statusTypes } from '../../data/professional-status';
 
@@ -15,9 +16,6 @@ export default function PortraitLanyard() {
   useEffect(() => {
     const node = lace.current;
     const button = pass.current;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const allowSwing = () => !reduced.matches ||
-      (document.documentElement.dataset.motionPreview === 'enabled');
     let grip = null;
 
     let frame = 0;
@@ -70,6 +68,13 @@ export default function PortraitLanyard() {
       node.style.removeProperty('--extension');
     };
     reset();
+    const unsubscribe = subscribeMotion(() => { if (!fullMotion() && !grip) reset(); });
+
+    function renderPosition() {
+      const radius = Math.max(1, Math.hypot(x, y));
+      node.style.transform = 'rotate(' + Math.atan2(-x, y) + 'rad)';
+      node.style.setProperty('--extension', (radius - length) + 'px');
+    }
 
     function tick(time) {
       const dt = Math.min((time - lastTime) / 1000, .04);
@@ -89,9 +94,7 @@ export default function PortraitLanyard() {
           vy *= -.35;
         }
       }
-      const radius = Math.max(1, Math.hypot(x, y));
-      node.style.transform = 'rotate(' + Math.atan2(-x, y) + 'rad)';
-      node.style.setProperty('--extension', (radius - length) + 'px');
+      renderPosition();
       if (Math.hypot(x - targetX, y - targetY) < .2 && Math.hypot(vx, vy) < 2) {
         if (!grip) reset(); else frame = 0;
       } else frame = requestAnimationFrame(tick);
@@ -158,7 +161,12 @@ export default function PortraitLanyard() {
         [grip.targetX, grip.targetY] = keepCardInView(grip.x + dx, Math.max(1, grip.y + dy));
       }
       grip.moved ||= Math.hypot(dx, dy) > 3;
-      start();
+      if (fullMotion()) start();
+      else {
+        x = grip.targetX;
+        y = grip.targetY;
+        renderPosition();
+      }
     };
     const end = e => {
       if (grip?.id !== e.pointerId) return;
@@ -176,14 +184,17 @@ export default function PortraitLanyard() {
         vy += (grip.targetY - y) * 5;
       }
       grip = null;
-      if (allowSwing()) start(); else reset();
+      if (fullMotion()) start(); else reset();
     };
     const click = e => {
       if (e.detail === 0) setBack(value => !value);
     };
-    if (allowSwing()) {
+    if (fullMotion()) {
       x = homeX * .55;
-      y = length * .55;
+      // Keep the entrance recoil below the header, including with the compact desktop layout.
+      const navBottom = document.querySelector('.pf-nav')?.getBoundingClientRect().bottom ?? 0;
+      const anchorTop = node.parentElement.getBoundingClientRect().top;
+      y = Math.max(length * .55, navBottom + 8 - anchorTop);
       vx = length * .08;
       start();
     }
@@ -200,6 +211,7 @@ export default function PortraitLanyard() {
     button.addEventListener('click', click);
     window.addEventListener('resize', resize);
     return () => {
+      unsubscribe();
       observer.disconnect();
       cancelAnimationFrame(frame);
       node.removeEventListener('pointerdown', down);

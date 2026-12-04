@@ -49,19 +49,20 @@ main button, header button, main a, main a svg, header button svg {
 .gear-card, .gear-preview-item { transition: transform 240ms ease, border-color 240ms ease; }
 .gear-image img { transition: transform 300ms ease; }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-card:hover { transform: translateY(-5px); box-shadow: 0 9px 22px rgb(0 0 0 / 0.12); }
-  .project-card:hover .project-image { transform: scale(1.04); }
-  .project-card:hover .video-play-overlay { opacity: 1; }
-  .project-card:hover a { text-decoration: underline; text-underline-offset: 4px; }
-  .tech-category li:hover { transform: translateY(-3px); background-color: #e4e4e7; border-color: #71717a; }
-  html.dark .tech-category li:hover { background-color: #27272a; border-color: #a1a1aa; }
-  .featured-work-item:hover { transform: translateY(-2px); }
-  main button:not(.gallery-thumb):hover, header button:hover { transform: translateY(-1px); }
-  main a:hover > svg, header button:hover > svg { transform: translateY(-1px); }
-  .gallery-thumb:hover img { transform: scale(1.035); }
-  .gear-card:hover, .gear-preview-item:hover { transform: translateY(-3px); }
-  .gear-card:hover .gear-image img, .gear-preview-item:hover .gear-image img { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine)  {
+  :where(html[data-motion="full"]) .project-card:hover { transform: translateY(-5px); box-shadow: 0 9px 22px rgb(0 0 0 / 0.12); }
+  :where(html[data-motion="full"]) .project-card:hover .project-image { transform: scale(1.04); }
+  :where(html[data-motion="full"]) .project-card:hover .video-play-overlay { opacity: 1; }
+  :where(html[data-motion="full"]) .project-card:hover a { text-decoration: underline; text-underline-offset: 4px; }
+  :where(html[data-motion="full"]) .tech-category li:hover { transform: translateY(-3px); background-color: #e4e4e7; border-color: #71717a; }
+  html[data-motion="full"].dark .tech-category li:hover { background-color: #27272a; border-color: #a1a1aa; }
+  :where(html[data-motion="full"]) .featured-work-item:hover { transform: translateY(-2px); }
+  :where(html[data-motion="full"]) main button:not(.gallery-thumb):hover, :where(html[data-motion="full"]) header button:hover { transform: translateY(-1px); }
+  :where(html[data-motion="full"]) main a:hover > svg, :where(html[data-motion="full"]) header button:hover > svg { transform: translateY(-1px); }
+  :where(html[data-motion="full"]) .gallery-thumb:hover img { transform: scale(1.035); }
+  :where(html[data-motion="full"]) .gear-card:hover, :where(html[data-motion="full"]) .gear-preview-item:hover { transform: translateY(-3px); }
+  :where(html[data-motion="full"]) .gear-card:hover .gear-image img, :where(html[data-motion="full"]) .gear-preview-item:hover .gear-image img { transform: scale(1.03); }
+
 }
 
 .rotating-title { display: grid; }
@@ -81,9 +82,10 @@ main button, header button, main a, main a svg, header button svg {
 .motion-debug-panel button { display: block; margin-top: 8px; padding: 5px 8px; border: 1px solid #71717a; border-radius: 4px; }
 .motion-debug-panel button[aria-pressed="true"] { background: white; color: black; }
 .motion-debug-outlines [data-motion-target], .motion-debug-outlines [data-hero], .motion-debug-outlines [data-about] { outline: 1px dashed currentColor; outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) {
-  .motion-debug-cards .project-card { transform: translateY(-5px); box-shadow: 0 9px 22px #0002; }
-  .motion-debug-cards .project-image { transform: scale(1.04); }
+@media   {
+  :where(html[data-motion="full"]) .motion-debug-cards .project-card { transform: translateY(-5px); box-shadow: 0 9px 22px #0002; }
+  :where(html[data-motion="full"]) .motion-debug-cards .project-image { transform: scale(1.04); }
+
 }
 .motion-debug-cards .video-play-overlay { opacity: 1; }
 
@@ -91,35 +93,12 @@ main button, header button, main a, main a svg, header button svg {
   .video-play-overlay { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main button:active, header button:active, main a:active { transform: scale(0.98); }
+@media   {
+  :where(html[data-motion="full"]) main button:not(.portrait-pass):active, :where(html[data-motion="full"]) header button:active, :where(html[data-motion="full"]) main a:active { transform: scale(0.98); }
+
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
-  .fade-up { opacity: 1 !important; transform: none !important; }
-  .rotating-title > span { opacity: 0; transform: none; }
-  .rotating-title > span:first-child { opacity: 1; }
-}
 
-/* Explicit, development-only opt-in through the motion preview URL or controls. */
-html[data-motion-preview="enabled"] .rotating-title > span {
-  animation: title-cycle 12s var(--title-delay) infinite !important;
-}
-html[data-motion-preview="enabled"] :is(.project-card, .project-image, .video-play-overlay, .tech-category li) {
-  transition: transform 240ms ease, opacity 240ms ease, border-color 240ms ease, background-color 240ms ease, box-shadow 240ms ease !important;
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-motion-preview="enabled"] .project-card:hover { transform: translateY(-5px); box-shadow: 0 9px 22px #0002; }
-  html[data-motion-preview="enabled"] .project-card:hover .project-image { transform: scale(1.04); }
-  html[data-motion-preview="enabled"] .project-card:hover .video-play-overlay { opacity: 1; }
-  html[data-motion-preview="enabled"] .tech-category li:hover { transform: translateY(-3px); border-color: #71717a; background: #e4e4e7; }
-  html.dark[data-motion-preview="enabled"] .tech-category li:hover { border-color: #a1a1aa; background: #27272a; }
-}
 
 /* ==========================================================================
    Portfolio redesign — Cinematic monochrome
@@ -415,10 +394,7 @@ html.dark .border-zinc-800, html.dark [class*='border-zinc-800'] { border-color:
 html.dark [class*='bg-zinc-950'] { background-color: var(--card); }
 html.light [class*='bg-white'] { background-color: var(--card); }
 
-@media (prefers-reduced-motion: reduce) {
-  .pf-marquee-track { animation: none; }
-  .pf-portrait, .pf-card { transform: none !important; }
-}
+
 
 /* Cinematic V1: content stays readable independently of the motion layer. */
 .pf-app { isolation: isolate; }
@@ -501,10 +477,11 @@ html.light [class*='bg-white'] { background-color: var(--card); }
 .pf-main .gear-preview-item { flex-direction: column; align-items: stretch; gap: 0.8rem; }
 .pf-main .gear-preview-item .gear-image { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 0.65rem; }
 html[data-page-hidden='true'] .orb { animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pf-card:hover .pf-card-body h3, .pf-reel:hover h3 { translate: 0 -2px; }
-  .pf-links-row a:hover svg, .pf-socials a:hover svg { transform: translate(2px, -2px); }
-  .pf-subpage .project-card:hover, .pf-subpage .gear-card:hover { box-shadow: 0 1rem 2rem #0001; border-color: var(--line-strong); }
+@media (hover: hover) and (pointer: fine)  {
+  :where(html[data-motion="full"]) .pf-card:hover .pf-card-body h3, :where(html[data-motion="full"]) .pf-reel:hover h3 { translate: 0 -2px; }
+  :where(html[data-motion="full"]) .pf-links-row a:hover svg, :where(html[data-motion="full"]) .pf-socials a:hover svg { transform: translate(2px, -2px); }
+  :where(html[data-motion="full"]) .pf-subpage .project-card:hover, :where(html[data-motion="full"]) .pf-subpage .gear-card:hover { box-shadow: 0 1rem 2rem #0001; border-color: var(--line-strong); }
+
 }
 @media (max-width: 1100px) {
   .pf-menu-btn { display: grid; }
@@ -537,10 +514,7 @@ html[data-page-hidden='true'] .orb { animation-play-state: paused; }
   .pf-main .gear-preview-item p { font-size: 0.65rem; }
   .pf-subpage .project-card :is(h2,h3) { font-size: 1.1rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .motion-ok .rv, .hero-in { opacity: 1; translate: none; clip-path: none; }
-  html:not([data-motion-preview="enabled"]) .pf-timeline::after { transform: none; }
-}
+
 .pf-scroll-cue { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.5rem; min-height: 44px; color: var(--muted); font-size: .75rem; } .pf-scroll-cue svg { width: 1rem; height: 1rem; }
 .pf-marquee b { color: var(--muted); -webkit-text-stroke: 0; }
 
@@ -554,11 +528,43 @@ html[data-page-hidden='true'] .orb { animation-play-state: paused; }
 .is-scroll-showcase .pf-card-body p { font-size: .85rem; }
 .pf-timeline li.is-scroll-active .pf-marker { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--line); }
 .pf-stack-row { position: relative; background: radial-gradient(180px circle at var(--mx, -200px) var(--my, -200px), var(--spot), transparent); }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .pf-card:hover .pf-card-media img, .pf-reel:hover .pf-reel-media img { scale: 1.025; }
+@media (hover:hover)  {
+  :where(html[data-motion="full"]) .pf-card:hover .pf-card-media img, :where(html[data-motion="full"]) .pf-reel:hover .pf-reel-media img { scale: 1.025; }
+
 }
 .pf-card-media img, .pf-reel-media img { transition: scale 220ms ease; }
-@media (prefers-reduced-motion:reduce) {
-  .pf-showcase { overflow: visible; }
-  html:not([data-motion-preview="enabled"]) .pf-timeline::after { transform: none; }
+
+
+.pf-motion-toggle {
+  min-height: 44px;
+  min-width: 7.35rem;
+  white-space: nowrap;
+  max-width: 100%;
+  padding-inline: .35rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 .67rem/1.2 var(--f-display);
 }
+@media (max-width: 480px) {
+  .pf-brand-name { display: none; }
+}
+
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition-property: opacity, color, background-color, border-color, box-shadow !important;
+  transition-duration: 100ms !important;
+  transition-delay: 0s !important;
+}
+html[data-motion="reduced"] .rotating-title > span { opacity: 0; }
+html[data-motion="reduced"] .rotating-title > span:first-child { opacity: 1; }
+html[data-motion="reduced"] .pf-timeline::after { transform: none; }
+html[data-motion="reduced"] .tech-marquee-viewport {
+  overflow-x: auto;
+  scrollbar-width: auto;
+  mask-image: none;
+}
+html[data-motion="reduced"] .tech-marquee-viewport::-webkit-scrollbar { display: initial; }
+html[data-motion="reduced"] .deck-slot .showcase-card { scale: none; translate: none; }

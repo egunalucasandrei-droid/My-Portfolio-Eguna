@@ -1,10 +1,13 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useMotionPreference } from '../../motionPreference';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import './tech-marquee.css';
 
 const BASE_SPEED = 45;
 
 export default function TechMarquee({ names }) {
+  const { effective } = useMotionPreference();
+  const animated = effective === 'full';
   const rootRef = useRef(null);
   const trackRef = useRef(null);
   const originalRef = useRef(null);
@@ -14,6 +17,7 @@ export default function TechMarquee({ names }) {
   const [copies, setCopies] = useState(2);
 
   useEffect(() => {
+    if (!animated) return;
     const root = rootRef.current, track = trackRef.current, original = originalRef.current;
     const context = gsap.context(() => {}, root);
     let period = 0, disposed = false;
@@ -30,8 +34,6 @@ export default function TechMarquee({ names }) {
         paused: manualPause.current,
       }).progress(progress);
     };
-    // Explicit marquee autoplay is independent of cinematic motion preferences.
-    // The visible Pause control remains available for visitors who need it.
     context.add(() => {
       root.dataset.motion = 'enabled';
       rebuild();
@@ -52,22 +54,22 @@ export default function TechMarquee({ names }) {
       period, phase: (animationRef.current?.progress() || 0) * period,
       velocity: animationRef.current && !manualPause.current ? BASE_SPEED : 0,
       wraps: Math.max(0, (animationRef.current?.iteration() || 1) - 1),
-      reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, baseSpeed: BASE_SPEED,
+      baseSpeed: BASE_SPEED,
     });
     return () => { disposed = true; context.revert(); animationRef.current?.kill(); animationRef.current = null;
       delete root.marqueeDiagnostics; track.style.removeProperty('transform'); };
-  }, [names]);
+  }, [names, animated]);
 
   return <section ref={rootRef} className="pf-marquee tech-marquee" aria-label="Technology marquee">
     <div className="tech-marquee-controls">
-      <button type="button" aria-pressed={paused} aria-label={paused ? 'Resume technology marquee' : 'Pause technology marquee'} onClick={() => {
+      {animated && <button type="button" aria-pressed={paused} aria-label={paused ? 'Resume technology marquee' : 'Pause technology marquee'} onClick={() => {
         manualPause.current = !manualPause.current; setPaused(manualPause.current);
         animationRef.current?.paused(manualPause.current);
-      }}>{paused ? 'Resume' : 'Pause'} <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span></button>
+      }}>{paused ? 'Resume' : 'Pause'} <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span></button>}
     </div>
-    <div className="tech-marquee-viewport">
+    <div className="tech-marquee-viewport" tabIndex={animated ? undefined : 0} role="group" aria-label="Technology list">
       <div ref={trackRef} className="tech-marquee-track">
-        {Array.from({ length: copies }, (_, copy) => <ul ref={copy === 0 ? originalRef : undefined} key={copy} className="tech-marquee-set" aria-label={copy === 0 ? 'Technologies' : undefined} aria-hidden={copy === 0 ? undefined : true} inert={copy === 0 ? undefined : true}>
+        {Array.from({ length: animated ? copies : 1 }, (_, copy) => <ul ref={copy === 0 ? originalRef : undefined} key={copy} className="tech-marquee-set" aria-label={copy === 0 ? 'Technologies' : undefined} aria-hidden={copy === 0 ? undefined : true} inert={copy === 0 ? undefined : true}>
           {names.map(name => <li key={name}>{name}</li>)}
         </ul>)}
       </div>

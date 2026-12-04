@@ -1,3 +1,4 @@
+import { fullMotion } from '../../motionPreference';
 import { Children, useId, useRef, useState, useSyncExternalStore } from 'react';
 import './showcase.css';
 
@@ -17,7 +18,7 @@ export default function Showcase({ label, titles, children }) {
   const go = index => {
     const track = viewport.current;
     const slide = track.children[Math.max(0, Math.min(index, last))];
-    const motion = document.documentElement.dataset.scrollStory === 'active';
+    const motion = fullMotion();
     track.scrollTo({ left: slide.offsetLeft, behavior: motion ? 'smooth' : 'instant' });
   };
 

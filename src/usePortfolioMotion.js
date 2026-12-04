@@ -1,19 +1,17 @@
+import { useMotionPreference } from './motionPreference';
 import { useLayoutEffect } from 'react';
 
 export default function usePortfolioMotion(view, filter) {
+  const { effective } = useMotionPreference();
   useLayoutEffect(() => {
     // The cinematic homepage owns its reveal lifecycle; supporting views use this hook.
-    if (view === 'home') return;
-    // The home page runs its own lightweight reveal system (components/home/hooks.js).
-    if (view === 'home') return;
+    if (view === 'home' || effective !== 'full') return;
     const main = document.querySelector('main');
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!main || !Element.prototype.animate || !window.IntersectionObserver) return;
     const running = new Set();
     let disposed = false;
-    const reduced = () => preference.matches && !(document.documentElement.dataset.motionPreview === 'enabled');
     const animate = (element, frames, delay = 0, duration = 700) => {
-      if (disposed || reduced() || !element) return;
+      if (disposed || !element) return;
       const animation = element.animate(frames, {
         duration, delay, easing: 'cubic-bezier(0.25, 0.65, 0.3, 1)', fill: 'backwards',
       });
@@ -57,7 +55,7 @@ export default function usePortfolioMotion(view, filter) {
       if (section && !section.hasAttribute('data-about')) sections.add(section);
     });
     sections.forEach(element => element.setAttribute('data-motion-target', ''));
-    const observe = () => { if (!reduced()) sections.forEach(section => observer.observe(section)); };
+    const observe = () => { sections.forEach(section => observer.observe(section)); };
     const stop = () => { running.forEach(animation => animation.cancel()); running.clear(); };
     const focus = event => {
       // Do not move a mouse target between pointer-down and pointer-up.
@@ -66,7 +64,6 @@ export default function usePortfolioMotion(view, filter) {
         if (animation.effect.target.contains(event.target)) animation.cancel();
       });
     };
-    const change = () => { observer.disconnect(); stop(); observe(); };
     const replay = event => {
       observer.disconnect(); stop();
       if (event.detail === 'hero') { window.scrollTo({ top: 0, behavior: 'instant' }); hero(); }
@@ -74,15 +71,13 @@ export default function usePortfolioMotion(view, filter) {
     };
     hero(); observe();
     if (view !== 'home') reveal(main.querySelector('h1')?.parentElement);
-    preference.addEventListener('change', change);
     main.addEventListener('focusin', focus);
     if (import.meta.env.DEV) window.addEventListener('portfolio:replay-motion', replay);
     return () => {
       disposed = true; observer.disconnect(); stop();
       sections.forEach(element => element.removeAttribute('data-motion-target'));
-      preference.removeEventListener('change', change);
       main.removeEventListener('focusin', focus);
       window.removeEventListener('portfolio:replay-motion', replay);
     };
-  }, [view, filter]);
+  }, [view, filter, effective]);
 }

@@ -1,3 +1,4 @@
+import { fullMotion, subscribeMotion } from '../../motionPreference';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { thumbnailFor } from '../../media';
@@ -11,6 +12,7 @@ export default function GalleryFilmstrip({ images, onPreview }) {
   const tween = useRef(null);
   const pauseControl = useRef(null);
   const pauseRequested = useRef(false);
+  const onScreen = useRef(false);
   const [paused, setPaused] = useState(false);
   const [copies, setCopies] = useState(2);
   const [canAnimate, setCanAnimate] = useState(false);
@@ -19,13 +21,11 @@ export default function GalleryFilmstrip({ images, onPreview }) {
     const frame = viewport.current;
     const strip = track.current;
     const firstSet = original.current;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let period = 0;
 
     const sync = () => {
-      const preview = document.documentElement.dataset.motionPreview === 'enabled';
       const width = firstSet.getBoundingClientRect().width;
-      const enabled = width > 0 && (!reduced.matches || preview);
+      const enabled = width > 0 && fullMotion();
       setCanAnimate(enabled);
       if (!enabled) {
         tween.current?.kill();
@@ -39,19 +39,26 @@ export default function GalleryFilmstrip({ images, onPreview }) {
       tween.current?.kill();
       period = width;
       tween.current = gsap.fromTo(strip, { x: 0 }, {
-        x: -period, duration: period / speed, ease: 'none', repeat: -1, paused: pauseRequested.current,
+        x: -period, duration: period / speed, ease: 'none', repeat: -1,
+        paused: pauseRequested.current || !onScreen.current,
       }).progress(previous);
     };
 
     const resize = new ResizeObserver(sync);
     resize.observe(frame);
     resize.observe(firstSet);
-    reduced.addEventListener('change', sync);
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen.current = entry.isIntersecting;
+      tween.current?.paused(pauseRequested.current || !onScreen.current);
+    });
+    visibility.observe(frame);
+    const unsubscribe = subscribeMotion(sync);
     window.addEventListener('portfolio:replay-motion', sync);
     sync();
     return () => {
       resize.disconnect();
-      reduced.removeEventListener('change', sync);
+      visibility.disconnect();
+      unsubscribe();
       window.removeEventListener('portfolio:replay-motion', sync);
       tween.current?.kill();
       tween.current = null;
@@ -61,7 +68,7 @@ export default function GalleryFilmstrip({ images, onPreview }) {
 
   const pause = value => {
     pauseRequested.current = value;
-    tween.current?.paused(value);
+    tween.current?.paused(value || !onScreen.current);
     setPaused(value);
   };
 
@@ -79,9 +86,9 @@ export default function GalleryFilmstrip({ images, onPreview }) {
 
   return (
     <>
-      {canAnimate && <div className="gallery-film-controls tech-marquee-controls">
-        <button type="button" ref={pauseControl} onClick={() => pause(!pauseRequested.current)}>{paused ? 'Resume gallery' : 'Pause gallery'}</button>
-      </div>}
+      <div className="gallery-film-controls tech-marquee-controls">
+        {canAnimate && <button type="button" ref={pauseControl} onClick={() => pause(!pauseRequested.current)}>{paused ? 'Resume gallery' : 'Pause gallery'}</button>}
+      </div>
       <div className="pf-film" ref={viewport} data-loop={canAnimate ? '' : undefined}>
         <div className="gallery-film-track" ref={track}>
           {Array.from({ length: canAnimate ? copies : 1 }, (_, copy) => (
