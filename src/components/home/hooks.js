@@ -3,10 +3,10 @@
 import { fullMotion, subscribeMotion } from '../../motionPreference';
 
 /** Highlights the nav link of the section nearest the middle of the viewport. */
-export function useScrollSpy(ids) {
+export function useScrollSpy(ids, isHome) {
   const [active, setActive] = useState(ids[0]);
   useEffect(() => {
-    if (!window.IntersectionObserver) return;
+    if (!isHome || !window.IntersectionObserver) return;
     const visible = new Map();
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => visible.set(entry.target.id, entry.isIntersecting));
@@ -20,7 +20,7 @@ export function useScrollSpy(ids) {
     }, { rootMargin: '-35% 0px -55% 0px' });
     ids.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
     return () => observer.disconnect();
-  }, [ids]);
+  }, [ids, isHome]);
   return active;
 }
 

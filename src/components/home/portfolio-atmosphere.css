@@ -18,7 +18,6 @@ html.light .portfolio-atmosphere {
 }
 
 .site-atmosphere { position: fixed; z-index: -1; }
-.site-atmosphere .hero-silver-trails { transform: translateY(var(--trail-shift, 0px)); }
 .about-atmosphere { display: none; }
 .is-hero-story .about-atmosphere { display: block; z-index: -1; }
 

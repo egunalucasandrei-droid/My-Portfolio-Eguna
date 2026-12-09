@@ -18,15 +18,21 @@ export default function Nav({ theme, onToggleTheme, onSection, onHome, isHome, r
   const [open, setOpen] = useState(false);
   const bar = useRef(null);
   const scrolled = useScrollProgress(bar);
-  const active = useScrollSpy(ids);
+  const active = useScrollSpy(ids, isHome);
 
-  const go = id => { setOpen(false); onSection(id); };
+  const go = (event, id) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setOpen(false);
+    if (id === 'top') onHome();
+    else onSection(id);
+  };
 
   return (
     <header className={`pf-nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="pf-progress" aria-hidden="true"><span ref={bar} /></div>
       <div className="pf-nav-inner">
-        <a href="#top" className="pf-brand" aria-label="Lucas Eguna — back to top" onClick={event => { event.preventDefault(); onHome(); }}>
+        <a href="#top" className="pf-brand" aria-label="Lucas Eguna — back to top" onClick={event => go(event, 'top')}>
           <span className="pf-brand-mark" aria-hidden="true">LE</span>
           <span className="pf-brand-name">Lucas Eguna</span>
         </a>
@@ -38,7 +44,7 @@ export default function Nav({ theme, onToggleTheme, onSection, onHome, isHome, r
               href={`#${section.id}`}
               aria-current={isHome && active === section.id ? 'true' : undefined}
               className="pf-link"
-              onClick={event => { event.preventDefault(); go(section.id); }}
+              onClick={event => go(event, section.id)}
             >{section.label}</a>
           ))}
           <a href={resumeHref} target="_blank" rel="noopener noreferrer" className="pf-link pf-link-resume">Resume</a>

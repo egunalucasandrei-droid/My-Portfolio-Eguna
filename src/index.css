@@ -147,8 +147,8 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-body); tran
 .hero-in { animation: rise 900ms var(--ease) both; animation-delay: var(--d, 0ms); }
 
 /* ---------- Nav ---------- */
-.pf-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background-color 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease; border-bottom: 1px solid transparent; }
-.pf-nav.is-scrolled { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-color: var(--line); }
+.pf-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background-color 300ms ease, border-color 300ms ease; border-bottom: 1px solid transparent; }
+.pf-nav.is-scrolled { background: color-mix(in srgb, var(--bg) 96%, transparent); border-color: var(--line); }
 .pf-progress { position: absolute; inset: auto 0 -1px 0; height: 2px; overflow: hidden; }
 .pf-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 .pf-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 1180px; height: 4rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
@@ -377,7 +377,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-body); tran
 .gallery-photo .pf-mono { position: absolute; left: 0.5rem; bottom: 0.5rem; padding: 0.1rem 0.4rem; border-radius: 0.3rem; background: rgb(0 0 0 / 0.65); color: #fff; font-size: 0.7rem; }
 
 /* ---------- Contact ---------- */
-.pf-contact { overflow: clip; border-top: 1px solid var(--line); background: radial-gradient(60% 80% at 50% 120%, var(--orb-a), transparent); }
+.pf-contact { min-height: calc(100svh - 5rem); overflow: clip; border-top: 1px solid var(--line); background: radial-gradient(60% 80% at 50% 120%, var(--orb-a), transparent); }
 .pf-contact-title { font-family: var(--f-display); font-size: clamp(2.4rem, 7.5vw, 6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; }
 .pf-contact-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.25rem; }
 .pf-contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-top: 1.5rem; color: var(--muted); }

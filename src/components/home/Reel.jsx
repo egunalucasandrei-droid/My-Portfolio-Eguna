@@ -7,7 +7,7 @@ function ReelLinks({ project }) {
   return (
     <div className="pf-links-row">
       {links.map(link => (
-        <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label}: ${project.title} (opens in a new tab)`}>{link.label}<Arrow /></a>
+        <a key={link.url} href={link.url} target={link.internal ? undefined : "_blank"} rel={link.internal ? undefined : "noopener noreferrer"} aria-label={`${link.label}: ${project.title}${link.internal ? "" : " (opens in a new tab)"}`}>{link.label}<Arrow /></a>
       ))}
     </div>
   );
@@ -43,9 +43,10 @@ export default function Reel({ lead, items, onViewAll }) {
                 <img src={thumbnailFor(project.img)} alt={project.imageAlt || `${project.title} video thumbnail`} width="640" height="360" loading="lazy" decoding="async" />
               </div>
               <div className="pf-reel-body">
-                {project.videoCategories && <p className="pf-mono pf-cats">{project.videoCategories.join(' · ')}</p>}
+                {project.achievement ? <p className="pf-stat-label">{project.achievement.metric}</p> : project.videoCategories && <p className="pf-mono pf-cats">{project.videoCategories.join(' · ')}</p>}
                 <h3>{project.title}</h3>
                 <p>{project.featuredDesc || project.desc}</p>
+                {project.achievement?.context && <p className="pf-note">{project.achievement.context}</p>}
                 <ReelLinks project={project} />
               </div>
             </article>

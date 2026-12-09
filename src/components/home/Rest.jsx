@@ -1,3 +1,4 @@
+import { nbcn, topVideosUrl } from '../../data/topPerformingVideos';
 import { useMemo, useState } from 'react';
 import { thumbnailFor } from '../../media';
 import { SectionHead, Arrow } from './Work';
@@ -50,6 +51,7 @@ export function Experience({ experience, certifications, onPreview, onViewCerts 
                   <span className="pf-mono">{entry.period}</span>
                 </div>
                 <p className="pf-tl-company">{entry.company}{entry.location && <span> · {entry.location}</span>}</p>
+                {entry.company === nbcn && <a className="pf-textbtn" href={topVideosUrl}>View Top Performing Videos <span aria-hidden="true">→</span></a>}
               </li>
             ))}
           </ol>

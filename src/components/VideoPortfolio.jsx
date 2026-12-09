@@ -1,15 +1,16 @@
+import { topVideosCollection } from '../data/topPerformingVideos';
 import { useState } from 'react';
 import ProjectCard from './ProjectCard';
 
-const categories = ['All Videos', 'Short-Form Videos', 'Hotel & Resort Promotions', 'AI-Assisted Video Editing', 'Social Media Content', 'Film & Vlogs', '2D Animation', 'Brand Promotions'];
+const categories = ['All Videos', 'Short-Form Videos', 'Hotel & Resort Promotions', 'AI-Assisted Video Editing', 'Social Media Content', 'Film & Vlogs', '2D Animation', 'Brand Promotions', topVideosCollection.title];
 const featuredTitles = ['Mindrop Clips', 'Hotel & Resort Promotions', 'AI-Assisted Video Editing', 'Nico: The Animated Series', 'Short-Form Video Edits Folder', 'Brand Promotional Video Edits'];
 
 export default function VideoPortfolio({ projects, theme, compact = false }) {
   const [category, setCategory] = useState('All Videos');
   const videos = projects.filter(project => project.category === 'video');
-  const visibleVideos = compact
+  const visibleVideos = category === topVideosCollection.title ? [topVideosCollection] : compact
     ? featuredTitles.map(title => videos.find(project => project.title === title)).filter(Boolean)
-    : videos.filter(project => category === 'All Videos' || project.videoCategories?.includes(category));
+    : category === 'All Videos' ? [topVideosCollection, ...videos] : videos.filter(project => project.videoCategories?.includes(category));
 
   return (
     <div>

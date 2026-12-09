@@ -27,7 +27,8 @@ export default function Showcase({ label, titles, children }) {
       <div className="deck-stage">
         {Children.map(children, (child, index) => {
           const offset = (index - active + titles.length) % titles.length;
-          const side = ['center', 'right', 'outer-right', 'outer-left', 'left'][offset];
+          const sides = { 0: 'center', 1: 'right', 2: 'outer-right', [titles.length - 2]: 'outer-left', [titles.length - 1]: 'left' };
+          const side = sides[offset];
           return <div className="deck-slot" data-side={side} hidden={!side}>{child}</div>;
         })}
       </div>

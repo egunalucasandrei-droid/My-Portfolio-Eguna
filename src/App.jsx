@@ -1,5 +1,7 @@
+import { topVideosView } from './data/topPerformingVideos';
+import TopPerformingVideos from './components/TopPerformingVideos';
 import { fullMotion } from './motionPreference';
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import ProjectCard from './components/ProjectCard';
 import TechCategory from './components/TechCategory';
 import VideoPortfolio from './components/VideoPortfolio';
@@ -561,9 +563,16 @@ const CertificationContent = ({ cert, theme, onPreview, compact = false }) => {
 };
 
 function scrollToPortfolioSection(id, behavior = 'smooth') {
+  if (id === 'top') {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  const target = document.getElementById(id);
+  if (!target) return;
   const request = new CustomEvent('portfolio:story-anchor', { detail: { id, behavior }, cancelable: true });
   if (!window.dispatchEvent(request)) return;
-  document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' });
+  const header = document.querySelector('.pf-nav')?.getBoundingClientRect().height ?? 0;
+  window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - header - 12, behavior });
 }
 
 export default function App() {
@@ -583,7 +592,7 @@ export default function App() {
   
   const viewFromHash = () => {
     const view = window.location.hash.replace('#view/', '');
-    return ['projects', 'videos', 'tech', 'gear', 'certs', 'gallery'].includes(view) ? view : 'home';
+    return ['projects', 'videos', 'tech', 'gear', 'certs', 'gallery', topVideosView].includes(view) ? view : 'home';
   };
   const [activeView, setActiveView] = useState(viewFromHash);
   const [activeProjectFilter, setActiveProjectFilter] = useState('all');
@@ -607,7 +616,10 @@ export default function App() {
   const previousView = useRef(activeView);
   useEffect(() => {
     // Keep native scroll restoration on reload; reset only when changing views.
-    if (previousView.current !== activeView) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (previousView.current !== activeView) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (activeView !== 'home') document.querySelector('main h1')?.focus({ preventScroll: true });
+    }
     previousView.current = activeView;
     const main = document.querySelector('main');
     main?.classList.toggle('pf-subpage', activeView !== 'home');
@@ -636,51 +648,60 @@ export default function App() {
   }, [isModalOpen]);
 
   const pendingSection = useRef(null);
+  const sectionFrame = useRef(0);
+  const queueSection = useCallback((id, behavior) => {
+    cancelAnimationFrame(sectionFrame.current);
+    sectionFrame.current = requestAnimationFrame(() => scrollToPortfolioSection(id, behavior));
+  }, []);
   useEffect(() => {
     const restore = () => {
       const view = viewFromHash();
-      pendingSection.current = view === 'home' ? window.location.hash.slice(1) || 'top' : null;
+      cancelAnimationFrame(sectionFrame.current);
+      const id = window.location.hash.slice(1) || 'top';
+      const homeIsMounted = Boolean(document.querySelector('main.pf-main'));
+      pendingSection.current = view === 'home' && !homeIsMounted ? { id, behavior: 'instant' } : null;
       setActiveView(view);
-      requestAnimationFrame(() => {
-        if (view === 'home') scrollToPortfolioSection(pendingSection.current || 'top', 'instant');
-        else document.querySelector('main h1')?.focus({ preventScroll: true });
-      });
+      if (view === 'home' && homeIsMounted) queueSection(id, 'instant');
     };
     if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') restore();
     window.addEventListener('popstate', restore);
     window.addEventListener('hashchange', restore);
-    return () => { window.removeEventListener('popstate', restore); window.removeEventListener('hashchange', restore); };
-  }, []);
+    return () => {
+      cancelAnimationFrame(sectionFrame.current);
+      window.removeEventListener('popstate', restore);
+      window.removeEventListener('hashchange', restore);
+    };
+  }, [queueSection]);
   useEffect(() => {
     if (activeView !== 'home' || !pendingSection.current) return;
-    const id = pendingSection.current;
+    const { id, behavior } = pendingSection.current;
     pendingSection.current = null;
-    scrollToPortfolioSection(id, fullMotion() ? 'smooth' : 'instant');
-  }, [activeView]);
+    queueSection(id, behavior);
+  }, [activeView, queueSection]);
 
   const goSection = (id) => {
-    window.history.pushState(null, '', `#${id}`);
-    if (activeView !== 'home') { pendingSection.current = id; setActiveView('home'); return; }
-    scrollToPortfolioSection(id, fullMotion() ? 'smooth' : 'instant');
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
+    if (activeView !== 'home') {
+      pendingSection.current = { id, behavior: 'instant' };
+      setActiveView('home');
+      return;
+    }
+    queueSection(id, id !== 'top' && fullMotion() ? 'smooth' : 'instant');
   };
-  const goHome = () => {
-    window.history.pushState(null, '', '#top');
-    pendingSection.current = null;
-    setActiveView('home');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  const goHome = () => goSection('top');
 
   const navigateTo = (view) => {
+    cancelAnimationFrame(sectionFrame.current);
+    pendingSection.current = null;
     window.history.pushState(null, '', view === 'home' ? '#top' : `#view/${view}`);
     setActiveView(view);
-    requestAnimationFrame(() => document.querySelector('main h1')?.focus({ preventScroll: true }));
   };
 
-  const renderViewHeading = (title) => (
+  const renderViewHeading = (title, back = 'home') => (
     <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-      <button type="button" onClick={() => navigateTo('home')} className="inline-flex min-h-9 items-center gap-2 text-sm font-medium transition-opacity hover:opacity-75">
+      <button type="button" onClick={() => navigateTo(back)} className="inline-flex min-h-9 items-center gap-2 text-sm font-medium transition-opacity hover:opacity-75">
         <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
-        Back to Home
+        {back === 'videos' ? 'Back to Video Editing Portfolio' : 'Back to Home'}
       </button>
       <h1 tabIndex={-1} className="text-xl font-bold tracking-tight md:text-2xl">{title}</h1>
     </div>
@@ -802,6 +823,10 @@ export default function App() {
       {activeView === 'tech' && renderAllTech()}
       {activeView === 'gear' && renderGear()}
       {activeView === 'videos' && renderAllVideos()}
+      {activeView === topVideosView && <main id="main-content" tabIndex={-1} className="fade-up mx-auto w-full max-w-5xl px-5 py-8">
+        {renderViewHeading('Top Performing Videos', 'videos')}
+        <TopPerformingVideos theme={theme} />
+      </main>}
 
       {activeView === 'home' && (
         <Home

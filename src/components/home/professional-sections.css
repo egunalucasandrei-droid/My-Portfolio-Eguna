@@ -83,6 +83,10 @@ html.light :is(#about, #services) {
 .professional-status { padding: .12rem .45rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--portfolio-ink) 28%, transparent); color: var(--portfolio-ink); }
 .professional-work-list .professional-location { font-size: .78rem; }
 .professional-work-preview { width: 100%; aspect-ratio: 2.45; object-fit: cover; object-position: center top; margin-top: .85rem; border-radius: .4rem; border: 1px solid var(--line); }
+.professional-video-highlight { display: grid; justify-items: start; gap: .3rem; margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.professional-video-highlight > strong { color: var(--fg); font-size: .94rem; }
+.professional-video-highlight > span { color: var(--muted); font-size: .76rem; }
+.professional-video-highlight .pf-btn { margin-top: .25rem; font-size: .76rem; text-align: left; }
 
 @media (max-width: 540px) {
   .professional-service-grid { grid-template-columns: minmax(0, 1fr); }

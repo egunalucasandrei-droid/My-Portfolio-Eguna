@@ -1,3 +1,4 @@
+import { topVideosCollection } from '../../data/topPerformingVideos';
 import { useRef } from 'react';
 import Hero from './Hero';
 import { About, Work } from './Work';
@@ -20,8 +21,8 @@ export default function Home({ theme, data, actions }) {
   const byTitle = title => projects.find(project => project.title === title);
   const nolta = byTitle('NOLTA Court Booking Website');
   const others = ['Vitality Tracker', 'AI Chat', 'apex5000', 'Rise Fit'].map(byTitle).filter(Boolean);
-  const lead = byTitle('Hotel & Resort Promotions');
-  const reelItems = ['Mindrop Clips', 'Nico: The Animated Series', 'AI-Assisted Video Editing', 'Brand Promotional Video Edits'].map(byTitle).filter(Boolean);
+  const lead = topVideosCollection;
+  const reelItems = ['Hotel & Resort Promotions', 'Mindrop Clips', 'Nico: The Animated Series', 'AI-Assisted Video Editing', 'Brand Promotional Video Edits'].map(byTitle).filter(Boolean);
 
   return (
     <main id="main-content" tabIndex={-1} ref={root} className="pf-main">

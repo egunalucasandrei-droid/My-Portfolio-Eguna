@@ -1,4 +1,4 @@
-import { fullMotion, subscribeMotion } from '../../motionPreference';
+﻿import { fullMotion, subscribeMotion } from '../../motionPreference';
 import { useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -56,7 +56,11 @@ export default function useScrollChoreography(rootRef) {
         .to(q('.badge-builder'), { y: -12 * distance }, 0)
         .to(q('.hero-glass-panel'), { y: 16 * distance }, 0);
       }
-      gsap.to(document.documentElement, { '--trail-shift': `${desktop ? -55 : -15}px`, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: .6 } });
+      const siteTrails = document.querySelector('.site-atmosphere .hero-silver-trails');
+      if (siteTrails) gsap.to(siteTrails, {
+        y: desktop ? -55 : -15, ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: .6 },
+      });
 
       q('.pf-section-head').forEach(head => {
         if (heroScene && head.closest('#about')) return;
@@ -84,9 +88,16 @@ export default function useScrollChoreography(rootRef) {
         gsap.fromTo(row.querySelectorAll('li'), { y: 12, opacity: .45, scale: .96 }, { y: 0, opacity: 1, scale: 1, stagger: desktop ? .04 : .015, ease: 'none', immediateRender: false, scrollTrigger: scrub(row, 'top 92%', 'top 55%') });
       });
 
+      let focusedEntry = -1;
       const timeline = q('.pf-timeline')[0];
       const entries = q('[data-timeline-entry]');
-      gsap.fromTo(timeline, { '--timeline-progress': 0 }, { '--timeline-progress': 1, ease: 'none', scrollTrigger: { ...scrub(timeline, 'top 78%', 'bottom 70%'), id: 'story-experience', onUpdate: self => entries.forEach((entry, index) => entry.classList.toggle('is-story-focus', index === Math.min(entries.length - 1, Math.floor(self.progress * entries.length)))) } });
+      gsap.fromTo(timeline, { '--timeline-progress': 0 }, { '--timeline-progress': 1, ease: 'none', scrollTrigger: { ...scrub(timeline, 'top 78%', 'bottom 70%'), id: 'story-experience', onUpdate: self => {
+        const index = Math.min(entries.length - 1, Math.floor(self.progress * entries.length));
+        if (index === focusedEntry) return;
+        entries[focusedEntry]?.classList.remove('is-story-focus');
+        entries[index]?.classList.add('is-story-focus');
+        focusedEntry = index;
+      } } });
       gsap.timeline({ scrollTrigger: { id: 'story-stack-experience', trigger: q('#stack')[0], start: 'bottom 90%', endTrigger: q('#experience')[0], end: 'top 35%', scrub: .18 } })
         .to(q('#stack .pf-marquee'), { x: -24 * distance, ease: 'none' }, 0)
         .fromTo(q('#experience')[0], { '--entry-light': 0 }, { '--entry-light': 1, ease: 'none' }, 0);
@@ -178,7 +189,12 @@ export default function useScrollChoreography(rootRef) {
       root.addEventListener('focusin', revealFocus);
       const anchor = event => {
         const { id, behavior } = event.detail || {};
-        if (id === 'about' && heroScene) { event.preventDefault(); window.scrollTo({ top: heroScene.timeline.scrollTrigger.end, behavior }); }
+        const projectScene = id === 'work' ? ScrollTrigger.getById('featured-showcase') : null;
+        const top = id === 'about' ? heroScene?.timeline.scrollTrigger.end : projectScene?.start;
+        if (top != null) {
+          event.preventDefault();
+          window.scrollTo({ top, behavior });
+        }
       };
       window.addEventListener('portfolio:story-anchor', anchor);
       return () => { heroScene?.cleanup(); entries.forEach(entry => entry.classList.remove('is-story-focus')); delete document.documentElement.dataset.scrollStory; window.removeEventListener('portfolio:story-anchor', anchor); root.removeEventListener('focusin', revealFocus); };

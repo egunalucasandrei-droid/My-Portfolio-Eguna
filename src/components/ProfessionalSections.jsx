@@ -1,3 +1,4 @@
+import { nbcn, topVideosCollection, topVideosUrl } from '../data/topPerformingVideos';
 import { thumbnailFor } from '../media';
 
 const services = [
@@ -108,6 +109,13 @@ export default function ProfessionalSections({ experience, noltaProject }) {
                 </div>
                 <p className="professional-location">{work.location}</p>
                 <p>{work.description}</p>
+                {work.company === nbcn && (
+                  <div className="professional-video-highlight">
+                    <strong>{topVideosCollection.achievement.metric}</strong>
+                    <span>{topVideosCollection.achievement.context}</span>
+                    <a className="pf-btn pf-btn-ghost" href={topVideosUrl}>View Top Performing Videos <span aria-hidden="true">→</span></a>
+                  </div>
+                )}
                 {work.project?.img && <img className="professional-work-preview" src={thumbnailFor(work.project.img)} alt={work.project.imageAlt} width="640" height="360" loading="lazy" decoding="async" />}
               </div>
             </article>
