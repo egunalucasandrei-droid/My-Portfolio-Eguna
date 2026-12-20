@@ -28,67 +28,107 @@ html.light :is(#about, #services) {
 #about .pf-track h3 .pf-mono { color: var(--portfolio-ink); background: color-mix(in srgb, var(--portfolio-ink) 13%, var(--portfolio-surface)); border: 1px solid color-mix(in srgb, var(--portfolio-ink) 24%, transparent); }
 #about .pf-track li::before { background: var(--portfolio-ink); }
 
-#services {
-  padding-block: clamp(2.5rem, 6vw, 5rem);
-}
-
-#services .pf-professional-grid { align-items: start; gap: clamp(1.1rem, 2.4vw, 2rem); }
-.pf-professional-grid > .professional-panel {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: linear-gradient(145deg, var(--portfolio-panel), var(--portfolio-surface) 48%);
-  border: 1px solid color-mix(in srgb, var(--portfolio-ink) 25%, transparent);
-  box-shadow: 0 24px 48px -26px var(--portfolio-shadow), inset 0 1px color-mix(in srgb, var(--portfolio-ink) 24%, transparent);
-}
-.pf-professional-grid > .professional-panel > h2 {
-  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+/* What I Do: the heading and seven services form one even 4 x 2 panel. */
+#services { padding-block: clamp(3.5rem, 7vw, 6.25rem); }
+.pf-professional-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(4rem, 7.5vw, 6.5rem); }
+.pf-professional-grid h2 {
+  font-family: var(--f-display);
   font-weight: 700;
-  letter-spacing: -.04em;
+  font-size: clamp(2rem, 4.6vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
 }
-.professional-panel > h2::after { content: ''; display: block; width: 2rem; height: 2px; margin-top: .6rem; border-radius: 2px; background: var(--portfolio-ink); }
-.professional-service-grid, .professional-work-list { display: grid; flex: 1; gap: .75rem; }
-.professional-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.professional-service-item:last-child { grid-column: 1 / -1; }
-.professional-service-item, .professional-work-list > .featured-work-item {
-  min-width: 0;
-  padding: clamp(.8rem, 1.4vw, 1.1rem);
-  border-radius: .8rem;
-  border: 1px solid color-mix(in srgb, var(--portfolio-ink) 17%, transparent);
-  background: color-mix(in srgb, var(--portfolio-panel) 32%, var(--portfolio-surface));
-  transition: border-color 220ms ease, background-color 220ms ease;
+.professional-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--portfolio-ink) 20%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--portfolio-ink) 16%, var(--portfolio-surface));
 }
-.professional-service-item:hover, .featured-work-item:hover, .featured-work-item:focus-within {
-  border-color: color-mix(in srgb, var(--portfolio-ink) 46%, transparent);
-}
+.professional-service-title, .professional-service-item { min-width: 0; padding: clamp(1.4rem, 2.1vw, 1.9rem); background: var(--portfolio-surface); }
+.professional-service-title { background: linear-gradient(145deg, var(--portfolio-panel), var(--portfolio-surface) 75%); }
+.professional-service-item { display: flex; flex-direction: column; transition: background-color 220ms ease; }
+.professional-service-item:hover { background: var(--portfolio-panel); }
 .professional-icon {
-  width: 2rem;
-  height: 2rem;
   display: inline-grid;
   place-items: center;
   flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
   color: var(--portfolio-ink);
-  background: color-mix(in srgb, var(--portfolio-ink) 11%, var(--portfolio-surface));
-  border-radius: .48rem;
+  background: color-mix(in srgb, var(--portfolio-ink) 9%, var(--portfolio-surface));
+  border: 1px solid color-mix(in srgb, var(--portfolio-ink) 15%, transparent);
+  border-radius: .7rem;
 }
-.professional-icon svg { width: 1rem; height: 1rem; }
-.professional-service-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: .4rem .6rem; }
-.professional-service-item p { grid-column: 1 / -1; }
-.professional-panel h3 { font-weight: 650; line-height: 1.35; }
-.professional-panel p { margin-top: .3rem; color: var(--muted); line-height: 1.55; }
-.professional-work-list > .featured-work-item { display: flex; align-items: flex-start; gap: .75rem; }
-.professional-work-list h3 { font-size: 1rem; }
-.professional-work-list .professional-role { color: var(--portfolio-ink); font-weight: 600; }
-.professional-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-block: .55rem; color: var(--muted); font-size: .72rem; }
-.professional-status { padding: .12rem .45rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--portfolio-ink) 28%, transparent); color: var(--portfolio-ink); }
-.professional-work-list .professional-location { font-size: .78rem; }
-.professional-work-preview { width: 100%; aspect-ratio: 2.45; object-fit: cover; object-position: center top; margin-top: .85rem; border-radius: .4rem; border: 1px solid var(--line); }
-.professional-video-highlight { display: grid; justify-items: start; gap: .3rem; margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line); }
-.professional-video-highlight > strong { color: var(--fg); font-size: .94rem; }
-.professional-video-highlight > span { color: var(--muted); font-size: .76rem; }
-.professional-video-highlight .pf-btn { margin-top: .25rem; font-size: .76rem; text-align: left; }
+.professional-icon svg { width: 1.25rem; height: 1.25rem; }
+.professional-service-item h3 { margin-top: 1.5rem; font-size: 1.1rem; font-weight: 650; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+.professional-service-item p { margin-top: .6rem; color: var(--muted); font-size: .95rem; line-height: 1.6; }
 
+/* Featured Work: one lead project, then an equal-height pair. */
+.professional-work-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(1.75rem, 4vw, 3rem); }
+.featured-work-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--portfolio-panel), var(--portfolio-surface) 55%);
+  border: 1px solid color-mix(in srgb, var(--portfolio-ink) 20%, transparent);
+  border-radius: var(--radius);
+  transition: border-color 220ms ease;
+}
+.featured-work-item:hover { border-color: color-mix(in srgb, var(--portfolio-ink) 42%, transparent); }
+.featured-media { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.featured-media:focus-visible { outline-offset: -4px; }
+.featured-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.featured-covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.featured-covers img { min-height: 0; object-position: center; }
+.featured-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(1.4rem, 2.6vw, 2.25rem); }
+.featured-role { display: flex; align-items: center; gap: .7rem; color: var(--portfolio-ink); font-size: .92rem; font-weight: 600; }
+.featured-role .professional-icon { width: 2.1rem; height: 2.1rem; border-radius: .55rem; }
+.featured-role .professional-icon svg { width: 1.05rem; height: 1.05rem; }
+.featured-status { display: inline-flex; align-items: center; gap: .45rem; padding: .2rem .65rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--fg); font-size: .83rem; }
+.featured-body h3 { margin-top: 1.1rem; font-family: var(--f-display); font-size: clamp(1.45rem, 2.3vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.featured-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; margin-top: .6rem; color: var(--muted); font-size: .88rem; }
+.featured-desc { max-width: 60ch; margin-top: 1rem; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.featured-stats { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.4rem; }
+.featured-stat strong { display: block; color: var(--fg); font-family: var(--f-display); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.featured-stat span { color: var(--muted); font-size: .88rem; }
+.featured-action { margin-top: auto; }
+.featured-action .pf-ext { width: .9rem; height: .9rem; }
+.featured-body > :nth-last-child(2) { margin-bottom: 1.75rem; }
+
+@media (min-width: 761px) {
+  .featured-work-item:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 901px) {
+  .featured-work-item:first-child { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); min-height: clamp(22rem, 32vw, 28rem); }
+  .featured-work-item:first-child .featured-media { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  .featured-work-item:first-child .featured-media img { position: absolute; inset: 0; }
+  .featured-work-item:first-child .featured-body { justify-content: center; }
+  .featured-work-item:first-child .featured-action { margin-top: 0; }
+  .featured-work-item:first-child h3 { font-size: clamp(1.7rem, 2.9vw, 2.5rem); }
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-motion='full']) .featured-media img { transition: scale 500ms var(--ease); }
+  :where(html[data-motion='full']) .featured-work-item:hover .featured-media img { scale: 1.02; }
+}
+@media (min-width: 1100px) {
+  .professional-service-title h2 { font-size: clamp(2rem, 3.4vw, 3rem); white-space: nowrap; }
+}
+@media (max-width: 1099px) {
+  .professional-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .professional-work-list { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 540px) {
-  .professional-service-grid { grid-template-columns: minmax(0, 1fr); }
   #about .pf-about { gap: 1.5rem; }
+  .professional-service-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .professional-service-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .9rem; }
+  .professional-service-item h3 { margin-top: 0; }
+  .professional-service-item p { grid-column: 1 / -1; margin-top: .9rem; }
+  .featured-action { width: 100%; }
 }

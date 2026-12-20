@@ -1,5 +1,6 @@
-import { nbcn, topVideosCollection, topVideosUrl } from '../data/topPerformingVideos';
+import { nbcn, topVideos, topVideosCollection, topVideosUrl } from '../data/topPerformingVideos';
 import { thumbnailFor } from '../media';
+import { Arrow } from './home/Work';
 
 const services = [
   {
@@ -65,12 +66,49 @@ function CapabilityIcon({ name }) {
   return <span className="professional-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={iconPaths[name]} /></svg></span>;
 }
 
-function SectionCard({ id, title, className, children }) {
+// "51.68M combined public views" reads as a figure with its label underneath.
+function Stat({ text }) {
+  const split = text.indexOf(' ');
+  return <p className="featured-stat"><strong>{text.slice(0, split)}</strong> <span>{text.slice(split + 1)}</span></p>;
+}
+
+function WorkMedia({ work }) {
+  if (work.company === nbcn) return (
+    <a className="featured-media featured-covers" href={topVideosUrl} aria-label="View Top Performing Videos">
+      {topVideos.slice(0, 3).map(video => <img key={video.id} src={video.thumbnail} alt="" width="270" height="480" loading="lazy" decoding="async" />)}
+    </a>
+  );
+  const { img, imageAlt, link } = work.project;
   return (
-    <section aria-labelledby={id} className={`professional-panel ${className}`}>
-      <h2 id={id}>{title}</h2>
-      {children}
-    </section>
+    <a className="featured-media" href={link} target="_blank" rel="noopener noreferrer" aria-label={`Live Website: ${work.company} (opens in a new tab)`}>
+      <img src={thumbnailFor(img)} alt={imageAlt} width="1440" height="810" loading="lazy" decoding="async" />
+    </a>
+  );
+}
+
+function FeaturedProject({ work }) {
+  const isVideoWork = work.company === nbcn;
+  const action = isVideoWork
+    ? { label: 'View Top Performing Videos', href: topVideosUrl }
+    : { label: work.project.actionLabel || 'Live Website', href: work.project.link, target: '_blank', rel: 'noopener noreferrer' };
+  const { label, ...link } = action;
+  return (
+    <article className="featured-work-item">
+      <WorkMedia work={work} />
+      <div className="featured-body">
+        <p className="featured-role"><CapabilityIcon name={work.icon} />{work.title}{work.project?.status && <span className="featured-status"><span className="pf-dot" aria-hidden="true" />{work.project.status}</span>}</p>
+        <h3>{work.company}</h3>
+        <p className="featured-meta"><span className="pf-mono">{work.period}</span><span>{work.location}</span></p>
+        <p className="featured-desc">{work.description}</p>
+        {isVideoWork && <div className="featured-stats">
+          <Stat text={topVideosCollection.achievement.metric} />
+          <Stat text={topVideosCollection.achievement.context} />
+        </div>}
+        <a className="pf-btn pf-btn-primary featured-action" {...link} aria-label={link.target ? `${label}: ${work.company} (opens in a new tab)` : undefined}>
+          {label} {isVideoWork ? <span aria-hidden="true">→</span> : <Arrow />}
+        </a>
+      </div>
+    </article>
   );
 }
 
@@ -90,8 +128,10 @@ export default function ProfessionalSections({ experience, noltaProject, persona
 
   return (
     <>
-      <SectionCard id="what-i-do-heading" title="What I Do" className="professional-services">
+      <section aria-labelledby="what-i-do-heading" className="professional-services">
+        {/* The heading fills the first cell, so seven services complete an even grid. */}
         <div className="professional-service-grid">
+          <div className="professional-service-title"><h2 id="what-i-do-heading">What I Do</h2></div>
           {services.map(service => (
             <article key={service.title} className="professional-service-item">
               <CapabilityIcon name={service.icon} />
@@ -100,36 +140,14 @@ export default function ProfessionalSections({ experience, noltaProject, persona
             </article>
           ))}
         </div>
-      </SectionCard>
+      </section>
 
-      <SectionCard id="featured-work-heading" title="Featured Work" className="professional-work">
+      <section aria-labelledby="featured-work-heading" className="professional-work">
+        <h2 id="featured-work-heading">Featured Work</h2>
         <div className="professional-work-list">
-          {workEntries.map(work => (
-            <article key={work.company} className="featured-work-item">
-              <CapabilityIcon name={work.icon} />
-              <div className="min-w-0">
-                <h3>{work.project?.link ? <a href={work.project.link} target="_blank" rel="noopener noreferrer" aria-label={`Live Website: ${work.company} (opens in a new tab)`} className="underline-offset-4 hover:underline">{work.company}</a> : work.company}</h3>
-                <p className="professional-role">{work.title}</p>
-                <div className="professional-meta">
-                  <span className="pf-mono">{work.period}</span>
-                  {work.project?.status && <span className="professional-status">{work.project.status}</span>}
-                </div>
-                <p className="professional-location">{work.location}</p>
-                <p>{work.description}</p>
-                {work.company === nbcn && (
-                  <div className="professional-video-highlight">
-                    <strong>{topVideosCollection.achievement.metric}</strong>
-                    <span>{topVideosCollection.achievement.context}</span>
-                    <a className="pf-btn pf-btn-ghost" href={topVideosUrl}>View Top Performing Videos <span aria-hidden="true">→</span></a>
-                  </div>
-                )}
-                {work.project?.img && <img className="professional-work-preview" src={thumbnailFor(work.project.img)} alt={work.project.imageAlt} width="640" height="360" loading="lazy" decoding="async" />}
-                {work.project?.projectType && <a className="pf-textbtn" href={work.project.link} target="_blank" rel="noopener noreferrer">{work.project.actionLabel} <span aria-hidden="true">→</span></a>}
-              </div>
-            </article>
-          ))}
+          {workEntries.map(work => <FeaturedProject key={work.company} work={work} />)}
         </div>
-      </SectionCard>
+      </section>
     </>
   );
 }
