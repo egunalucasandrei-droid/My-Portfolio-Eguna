@@ -20,9 +20,9 @@ export default function Home({ theme, data, actions }) {
   const { projects, techGroups, experience, certifications, gallery, profile, profileAlt, resumeHref, contact } = data;
   const byTitle = title => projects.find(project => project.title === title);
   const nolta = byTitle('NOLTA Court Booking Website');
-  const others = ['Vitality Tracker', 'AI Chat', 'apex5000', 'Rise Fit'].map(byTitle).filter(Boolean);
+  const others = ['NurseLy Study', 'Vitality Tracker', 'AI Chat', 'apex5000', 'Rise Fit'].map(byTitle).filter(Boolean);
   const lead = topVideosCollection;
-  const reelItems = ['Hotel & Resort Promotions', 'Mindrop Clips', 'Nico: The Animated Series', 'AI-Assisted Video Editing', 'Brand Promotional Video Edits'].map(byTitle).filter(Boolean);
+  const reelItems = ['Hotel & Resort Promotions', 'HISTORY BEYOND', 'Mindrop Clips', 'Nico: The Animated Series', 'AI-Assisted Video Editing', 'Brand Promotional Video Edits'].map(byTitle).filter(Boolean);
 
   return (
     <main id="main-content" tabIndex={-1} ref={root} className="pf-main">
@@ -31,7 +31,7 @@ export default function Home({ theme, data, actions }) {
         <About />
       </div>
       <section id="services" className="pf-section pf-section-tight rv" aria-label="Services and featured work">
-        <div className="pf-container pf-professional-grid"><ProfessionalSections experience={experience} noltaProject={nolta} /></div>
+        <div className="pf-container pf-professional-grid"><ProfessionalSections experience={experience} noltaProject={nolta} personalProject={byTitle('NurseLy Study')} /></div>
       </section>
       <Stack groups={techGroups} onViewAll={() => actions.view('tech')} />
       <Experience experience={experience} certifications={certifications} onPreview={actions.preview} onViewCerts={() => actions.view('certs')} />

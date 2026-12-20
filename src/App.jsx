@@ -125,6 +125,27 @@ const featuredTechStack = featuredTechSelection.map(selection => {
 const projects = [
   {
     category: "web",
+    title: "NurseLy Study",
+    role: "Creator / Full-Stack Developer",
+    type: "Education Technology / Web Application",
+    projectType: "Personal Project",
+    location: "Philippines",
+    period: "2026",
+    desc: "A web application I personally developed to help college nursing students organize their studies and improve their learning experience. I originally developed it for my girlfriend, who is studying nursing, but made it accessible to other nursing students as well.",
+    img: "/images/nursely-study.webp",
+    imageAlt: "NurseLy Study homepage with the headline Understand the body. Think like a nurse.",
+    details: {
+      overview: "College nursing students need a way to revisit lessons and decide what to practise next. I started with one nursing student's study routine and designed the application for other students working through the same program.",
+      workflow: "Students can explore labelled 3D anatomy models, step through medical animations, and turn their own modules into reviewers, flashcards, and exams. Virtual patients, care plans, and dosage calculations add clinical practice.",
+      image: "/images/nursely-study-mobile.webp",
+      alt: "The public NurseLy Study landing page on a phone",
+    },
+    tech: ["Next.js", "React", "TypeScript", "Supabase"],
+    link: "https://nurselystudy.vercel.app",
+    actionLabel: "Explore Live Project",
+  },
+  {
+    category: "web",
     title: "NOLTA Court Booking Website",
     shortName: "NOLTA",
     type: "Full-Stack Web Application",
@@ -177,7 +198,7 @@ const projects = [
     type: "Video Collection",
     videoCategories: ['Short-Form Videos', 'Social Media Content'],
     desc: "A collection of short-form video edits I created for Facebook, Instagram, and TikTok, focusing on high audience retention and creative storytelling.",
-    img: "/images/short-form-video-editing.png",
+    img: "/images/short-form-video-editing.webp",
     imageAlt: "Video editing workspace with a laptop editing timeline, camera, and headphones",
     imageFit: "contain",
     link: "https://f.io/XudH6olA",
@@ -237,7 +258,7 @@ const projects = [
     title: "Intramurals and Scimath 2023",
     videoCategories: ['Social Media Content'],
     desc: "A short video edit highlighting the Intramurals and Scimath Activity.",
-    img: "/images/intramurals-scimath-2023.png",
+    img: "/images/intramurals-scimath-2023.webp",
     imageAlt: "Intramurals basketball scene on the left and SciMath 2023 design on the right",
     imageFit: "contain",
     link: "https://youtu.be/Z6AojJ9b_Ho?si=L_8GBJHMmzp-v4Y3",
@@ -429,6 +450,28 @@ const projects = [
   },
   {
     category: "video",
+    title: "HISTORY BEYOND",
+    type: "Animated Documentary / Educational Content / YouTube Production",
+    projectType: "Personal Creative Project",
+    role: "Creator / Video Editor / Animation and Content Producer",
+    videoCategories: ["Animated Documentary", "Short-Form Videos"],
+    desc: "An animated educational YouTube channel exploring history across the world, ancient civilizations, historical events, humanity, and stories about the universe. The channel produces both long-form and short-form animated content using visual storytelling, animation, narration, and sound design.",
+    featuredDesc: "An animated educational YouTube channel exploring world history, ancient civilizations, humanity, and stories about the universe, in long-form and short-form videos.",
+    img: "/images/history-beyond-channel-banner.webp",
+    imageAlt: "HISTORY BEYOND — Beyond What We Know. Channel banner with a classical statue, torn maps, and the Titanic.",
+    coverHasTitle: true,
+    details: {
+      overview: "Long-form videos tell stories such as the burial of Pompeii, the sinking of the Titanic, and the Chernobyl disaster. Shorts focus on a single moment.",
+      workflow: "I create the channel's content, from animation and visual storytelling to video editing, narration, and sound design.",
+      image: "/images/history-beyond-shorts.webp",
+      alt: "Channel thumbnail for the Short The Button That Was Meant to Stop Chernobyl",
+      width: 405, height: 608,
+    },
+    links: [{ label: "Watch on YouTube", url: "https://www.youtube.com/@HistoryBeyond-youtube" }],
+    isVideo: true,
+  },
+  {
+    category: "video",
     title: "Nico: The Animated Series",
     type: "Animated Storytelling Series",
     videoCategories: ['2D Animation', 'Short-Form Videos', 'Social Media Content'],
@@ -595,6 +638,16 @@ export default function App() {
     return ['projects', 'videos', 'tech', 'gear', 'certs', 'gallery', topVideosView].includes(view) ? view : 'home';
   };
   const [activeView, setActiveView] = useState(viewFromHash);
+  useEffect(() => {
+    const titles = {
+      projects: 'All Projects', videos: 'Video Editing Portfolio', tech: 'Tech Stack & Tools',
+      gear: 'My Gear & Setup', certs: 'Certifications', gallery: 'Gallery',
+      [topVideosView]: 'Top Performing Videos',
+    };
+    document.title = titles[activeView]
+      ? `${titles[activeView]} | Lucas Andrei Eguna`
+      : 'Lucas Andrei Eguna | Full-Stack Developer & Video Editor';
+  }, [activeView]);
   const [activeProjectFilter, setActiveProjectFilter] = useState('all');
   usePortfolioMotion(activeView, activeProjectFilter);
 

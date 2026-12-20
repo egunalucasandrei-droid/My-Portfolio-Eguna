@@ -64,7 +64,7 @@ export function About() {
 
 function ProjectLinks({ project }) {
   const links = project.links ?? [
-    ...(project.link ? [{ label: project.category === 'web' ? 'Live Website' : project.actionLabel || (project.category === 'uiux' ? 'View design' : 'Open'), url: project.link }] : []),
+    ...(project.link ? [{ label: project.actionLabel || (project.category === 'web' ? 'Live Website' : project.category === 'uiux' ? 'View design' : 'Open'), url: project.link }] : []),
     ...(project.github ? [{ label: 'GitHub', url: project.github }] : []),
   ];
   return (

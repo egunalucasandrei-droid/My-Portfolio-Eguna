@@ -2,8 +2,8 @@ import { topVideosCollection } from '../data/topPerformingVideos';
 import { useState } from 'react';
 import ProjectCard from './ProjectCard';
 
-const categories = ['All Videos', 'Short-Form Videos', 'Hotel & Resort Promotions', 'AI-Assisted Video Editing', 'Social Media Content', 'Film & Vlogs', '2D Animation', 'Brand Promotions', topVideosCollection.title];
-const featuredTitles = ['Mindrop Clips', 'Hotel & Resort Promotions', 'AI-Assisted Video Editing', 'Nico: The Animated Series', 'Short-Form Video Edits Folder', 'Brand Promotional Video Edits'];
+const categories = ['All Videos', 'Short-Form Videos', 'Animated Documentary', 'Hotel & Resort Promotions', 'AI-Assisted Video Editing', 'Social Media Content', 'Film & Vlogs', '2D Animation', 'Brand Promotions', topVideosCollection.title];
+const featuredTitles = ['Mindrop Clips', 'Hotel & Resort Promotions', 'HISTORY BEYOND', 'AI-Assisted Video Editing', 'Nico: The Animated Series', 'Short-Form Video Edits Folder', 'Brand Promotional Video Edits'];
 
 export default function VideoPortfolio({ projects, theme, compact = false }) {
   const [category, setCategory] = useState('All Videos');

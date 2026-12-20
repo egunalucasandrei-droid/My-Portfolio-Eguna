@@ -1,7 +1,7 @@
 /* Scene enhancements activate only after JS installs the matching timeline. */
 .hero-about-scene { position: relative; }
 .motion-word { display: inline-block; white-space: nowrap; }
-.motion-letter-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-block: .12em; margin-block: -.12em; }
+.motion-letter-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-block: .12em .26em; margin-block: -.12em -.26em; }
 .motion-letter { display: inline-block; transform-origin: 50% 100%; }
 /* One coordinated GSAP entrance replaces the independent CSS entrance timers. */
 .pf-main #top .hero-in { animation: none; }

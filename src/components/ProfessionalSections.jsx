@@ -74,12 +74,19 @@ function SectionCard({ id, title, className, children }) {
   );
 }
 
-export default function ProfessionalSections({ experience, noltaProject }) {
+export default function ProfessionalSections({ experience, noltaProject, personalProject }) {
   // Reuse employment details so featured dates stay consistent with the timeline.
   const workEntries = featuredWork.flatMap(work => {
     const role = experience.find(entry => entry.company === work.company);
     return role ? [{ ...role, ...work, project: work.company === noltaProject?.title ? noltaProject : undefined }] : [];
   });
+
+  if (personalProject) {
+    workEntries.push({
+      company: personalProject.title, title: personalProject.role, period: personalProject.period,
+      location: personalProject.location, description: personalProject.desc, icon: 'code', project: personalProject,
+    });
+  }
 
   return (
     <>
@@ -117,6 +124,7 @@ export default function ProfessionalSections({ experience, noltaProject }) {
                   </div>
                 )}
                 {work.project?.img && <img className="professional-work-preview" src={thumbnailFor(work.project.img)} alt={work.project.imageAlt} width="640" height="360" loading="lazy" decoding="async" />}
+                {work.project?.projectType && <a className="pf-textbtn" href={work.project.link} target="_blank" rel="noopener noreferrer">{work.project.actionLabel} <span aria-hidden="true">→</span></a>}
               </div>
             </article>
           ))}

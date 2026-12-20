@@ -171,7 +171,7 @@ export default function useScrollChoreography(rootRef) {
       gsap.timeline({ scrollTrigger: { ...scrub(q('#gear')[0], 'top 90%', 'top 25%'), id: 'story-gear' } })
         .fromTo(q('#gear .gear-preview-item'), { y: 30 * distance, scale: .97 }, { y: 0, scale: 1, stagger: .08, ease: 'none', immediateRender: false });
       gsap.timeline({ scrollTrigger: { ...scrub(q('#contact')[0], 'top 90%', 'top 18%'), id: 'story-contact' }, defaults: { ease: 'none' } })
-        .fromTo(q('.pf-contact-title'), { y: 40 * distance, scale: .94, clipPath: 'inset(0% 0% 70% 0%)', transformOrigin: 'left center' }, { y: 0, scale: 1, clipPath: 'inset(0%)', duration: .6, immediateRender: false }, 0)
+        .fromTo(q('.pf-contact-title'), { y: 40 * distance, scale: .94, clipPath: 'inset(0% 0% 70% 0%)', transformOrigin: 'left center' }, { y: 0, scale: 1, clipPath: 'inset(0% 0% -15% 0%)', duration: .6, immediateRender: false }, 0)
         .fromTo(q('.pf-contact-support'), { y: 20, opacity: .65 }, { y: 0, opacity: 1, duration: .5, immediateRender: false }, .15)
         .fromTo(q('.pf-contact-actions'), { y: 25 * distance }, { y: 0, duration: .45, immediateRender: false }, .3)
         .fromTo(q('#contact')[0], { '--finale-light': 0 }, { '--finale-light': 1, duration: 1 }, 0);
@@ -269,7 +269,19 @@ export default function useScrollChoreography(rootRef) {
     start();
     if (import.meta.env.DEV) { window.addEventListener('portfolio:replay-motion', replay); window.addEventListener('portfolio:diagnose-motion', diagnose); requestAnimationFrame(diagnose); }
     document.fonts?.ready.then(refresh);
-    const resize = new ResizeObserver(refresh);
+    // Pinning rounds a section by a fraction of a pixel. Refreshing on that rebuilds every trigger
+    // mid-scroll, so compare against the last accepted size and ignore sub-pixel changes.
+    const sizes = new WeakMap();
+    const resize = new ResizeObserver(entries => {
+      let changed = false;
+      entries.forEach(({ target, contentRect: { width, height } }) => {
+        const last = sizes.get(target);
+        if (last && Math.abs(last.width - width) < 1 && Math.abs(last.height - height) < 1) return;
+        sizes.set(target, { width, height });
+        changed = true;
+      });
+      if (changed) refresh();
+    });
     root.querySelectorAll('.pf-section, .hero-about-scene').forEach(el => resize.observe(el));
     refresh();
     return () => { disposed = true; unsubscribe(); clearTimeout(refreshTimer); window.removeEventListener('portfolio:replay-motion', replay); window.removeEventListener('portfolio:diagnose-motion', diagnose); window.removeEventListener('pagehide', rememberScene); window.removeEventListener('beforeunload', rememberScene); resize.disconnect(); media.revert(); };

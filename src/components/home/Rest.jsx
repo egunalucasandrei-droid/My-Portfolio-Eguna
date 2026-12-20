@@ -1,5 +1,5 @@
 import { nbcn, topVideosUrl } from '../../data/topPerformingVideos';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { thumbnailFor } from '../../media';
 import { SectionHead, Arrow } from './Work';
 import TechMarquee from './TechMarquee';
@@ -122,11 +122,14 @@ const socials = [
 
 export function Contact({ email, phone, phoneHref, resumeHref }) {
   const [copied, setCopied] = useState(false);
+  const resetTimer = useRef();
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(resetTimer.current);
+      resetTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch { window.location.href = `mailto:${email}`; }
   };
   return (
